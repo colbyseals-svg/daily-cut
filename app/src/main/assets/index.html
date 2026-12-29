@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Daily Cut v5</title>
+<title>Daily Cut v6</title>
 <style>
   :root {
     --bg: #F1F5F9;
@@ -26,6 +26,7 @@
     --rose-border: #FECDD3;
     --blue: #2563EB;
     --blue-bg: #EFF6FF;
+    --blue-border: #BFDBFE;
     --ring-track: #E2E8F0;
     --shadow: 0 1px 3px rgba(15,23,42,0.06);
   }
@@ -50,6 +51,7 @@
     --rose-border: #881337;
     --blue: #60A5FA;
     --blue-bg: #0D1E38;
+    --blue-border: #1E3A5F;
     --ring-track: #1E242E;
     --shadow: none;
   }
@@ -64,7 +66,7 @@
   button, input, select { font-family: inherit; color: inherit; }
   .app-shell {
     max-width: 520px; margin: 0 auto;
-    padding: 12px 14px 86px;
+    padding: 12px 14px 88px;
   }
   .topbar {
     display: flex; align-items: center; justify-content: space-between;
@@ -100,7 +102,8 @@
     border: 1px solid var(--amber-border); background: var(--amber-bg); color: var(--text);
   }
   .banner.emerald { border-color: var(--emerald-border); background: var(--emerald-bg); }
-  .banner-text { font-size: 13px; font-weight: 600; }
+  .banner.blue { border-color: var(--blue-border); background: var(--blue-bg); flex-direction: column; align-items: stretch; }
+  .banner-text { font-size: 13px; font-weight: 700; }
   .banner-sub { font-size: 12px; color: var(--text-2); margin-top: 2px; }
   .btn {
     border: none; border-radius: 12px; padding: 11px 16px;
@@ -109,9 +112,11 @@
   }
   .btn-primary { background: var(--accent); color: var(--accent-fg); }
   .btn-emerald { background: var(--emerald); color: #FFFFFF; }
+  .btn-blue { background: var(--blue); color: #FFFFFF; }
   .btn-outline { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
   .btn-danger { background: var(--rose-bg); border: 1px solid var(--rose-border); color: var(--rose); }
   .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 9px; }
+  .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
   .btn-block { width: 100%; }
 
   /* Hero Ring */
@@ -123,7 +128,7 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
   .ring-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); }
-  .ring-amount { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin: 2px 0; }
+  .ring-amount { font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin: 2px 0; font-variant-numeric: tabular-nums; }
   .ring-sub { font-size: 12px; font-weight: 600; color: var(--text-2); }
   .formula-pill {
     font-size: 12px; font-weight: 600; color: var(--text-2);
@@ -140,19 +145,30 @@
   .sweep-title { font-size: 13px; font-weight: 700; color: var(--emerald); }
   .sweep-sub { font-size: 11px; color: var(--text-2); }
 
-  /* Motivation / Jar Card */
+  /* Savings Jar */
   .jar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .stat-box {
     background: var(--surface-2); border: 1px solid var(--border);
     border-radius: 12px; padding: 10px 12px;
   }
   .stat-k { font-size: 11px; font-weight: 700; color: var(--text-3); text-transform: uppercase; }
-  .stat-v { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .stat-v { font-size: 20px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .stat-s { font-size: 11px; color: var(--text-2); margin-top: 2px; }
+  .sweep-history-list {
+    margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px;
+  }
+  .sweep-hist-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 12px;
+  }
+  .sweep-hist-row:last-child { border-bottom: none; }
+  .return-custom-row {
+    display: flex; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
+  }
 
   /* Horizontal strips & lists */
   .section-head {
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
     margin-bottom: 10px;
   }
   .section-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-3); }
@@ -163,6 +179,16 @@
     font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .chip.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  .seg-group {
+    display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 3px; gap: 2px;
+  }
+  .seg-btn {
+    border: none; background: transparent; color: var(--text-2);
+    padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .seg-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
 
   .tx-row {
     display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
@@ -177,16 +203,17 @@
     font-size: 11px; font-weight: 700; border: 1px solid var(--border); background: var(--surface-2);
   }
   .pill-card { background: var(--blue-bg); color: var(--blue); border-color: transparent; }
-  .pill-smoke { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); cursor: pointer; }
-  .pill-smoked { background: var(--rose-bg); color: var(--rose); border-color: var(--rose-border); cursor: pointer; }
+  .pill-amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
   .pill-refund { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-border); }
+  .pill-rose { background: var(--rose-bg); color: var(--rose); border-color: var(--rose-border); }
   .tx-right { text-align: right; flex-shrink: 0; }
-  .tx-amt { font-weight: 800; font-size: 15px; }
+  .tx-amt { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
   .tx-amt.refunded { text-decoration: line-through; color: var(--text-3); }
 
   /* Progress Bars */
-  .bar-row { margin-bottom: 10px; cursor: pointer; }
-  .bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .bar-row { margin-bottom: 12px; cursor: pointer; }
+  .bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+  .bar-sub { font-size: 11px; color: var(--text-3); margin-bottom: 4px; }
   .bar-track { height: 8px; background: var(--ring-track); border-radius: 999px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 999px; background: var(--emerald); }
 
@@ -207,21 +234,48 @@
 
   /* Modal / Sheet */
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    position: fixed; inset: 0; background: rgba(0,0,0,0.62);
     display: none; align-items: flex-end; justify-content: center;
     z-index: 80;
   }
   .modal-backdrop.open { display: flex; }
   .modal-sheet {
     background: var(--surface); color: var(--text);
-    width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+    width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
     border-radius: 20px 20px 0 0; padding: 18px 16px 26px;
     border-top: 1px solid var(--border);
   }
   .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
   .modal-title { font-size: 17px; font-weight: 800; }
+
+  /* Onboarding Full-Screen Overlay */
+  .onboarding-overlay {
+    position: fixed; inset: 0; background: var(--bg);
+    z-index: 100; overflow-y: auto; padding: 20px 14px 40px;
+    display: none;
+  }
+  .onboarding-overlay.open { display: block; }
+  .onboarding-wrap { max-width: 500px; margin: 0 auto; }
+  .step-dots { display: flex; gap: 6px; margin-bottom: 14px; }
+  .step-dot { flex: 1; height: 4px; border-radius: 999px; background: var(--border); }
+  .step-dot.active { background: var(--emerald); }
+  .preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .preset-btn {
+    padding: 6px 12px; border-radius: 9px; font-size: 13px; font-weight: 700;
+    border: 1px solid var(--border); background: var(--surface-2); cursor: pointer;
+  }
+  .preset-btn.active { border-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); }
+
+  .card-rule-item {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+  }
+  .card-rule-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-rule-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-2); margin-bottom: 5px; }
+  .field-hint { font-size: 11px; color: var(--text-3); margin-top: 3px; }
   .input, .select {
     width: 100%; padding: 10px 12px; border-radius: 10px;
     border: 1px solid var(--border); background: var(--surface-2);
@@ -236,17 +290,21 @@
   .toast {
     position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
     max-width: 92%; background: #0F172A; color: #FFFFFF;
-    padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 700;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25); z-index: 120;
-    display: none; border: 1px solid #334155;
+    padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28); z-index: 140;
+    display: none; align-items: center; gap: 10px; border: 1px solid #334155;
   }
-  .toast.show { display: block; }
+  .toast.show { display: flex; }
+  .toast-undo {
+    background: #10B981; color: #022C22; border: none; border-radius: 7px;
+    padding: 4px 10px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+  }
   .empty { text-align: center; padding: 20px 10px; color: var(--text-3); font-size: 13px; }
   .raw-item {
     padding: 10px; border-radius: 10px; border: 1px solid var(--border);
     background: var(--surface-2); margin-bottom: 8px; font-size: 12px;
   }
-  .raw-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
+  .raw-head { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; gap: 8px; }
   .raw-body { color: var(--text-2); word-break: break-word; margin-bottom: 6px; }
   .table { width: 100%; border-collapse: collapse; font-size: 12px; }
   .table th, .table td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--border); }
@@ -255,14 +313,122 @@
 </style>
 </head>
 <body>
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast">
+  <span id="toastText"></span>
+  <button id="toastUndoBtn" class="toast-undo hidden">Undo</button>
+</div>
+
+<!-- INITIAL SETUP ONBOARDING OVERLAY -->
+<div id="onboardingOverlay" class="onboarding-overlay">
+  <div class="onboarding-wrap">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+      <div class="brand-dot">$</div>
+      <div>
+        <div class="brand-title">Welcome to Daily Cut <span class="brand-badge">v6</span></div>
+        <div style="font-size:12px;color:var(--text-3);">Quick setup — takes under a minute</div>
+      </div>
+    </div>
+    <div class="step-dots">
+      <div class="step-dot active" id="dotStep1"></div>
+      <div class="step-dot" id="dotStep2"></div>
+    </div>
+
+    <!-- Step 1: Daily Spending Limit -->
+    <div id="onboardStep1" class="card">
+      <div style="font-size:18px;font-weight:800;margin-bottom:4px;">What's your daily spending limit?</div>
+      <div style="font-size:13px;color:var(--text-2);margin-bottom:14px;">
+        Unused allowance rolls over automatically. You can sweep rollover into your Savings Jar—and unsweep it anytime.
+      </div>
+      <div class="field">
+        <label>Daily Spending Limit ($)</label>
+        <input class="input" id="obDailyLimit" type="number" step="1" min="1" value="25" style="font-size:22px;font-weight:800;">
+        <div class="preset-row" id="obLimitPresets">
+          <button type="button" class="preset-btn" data-limit-preset="15">$15</button>
+          <button type="button" class="preset-btn active" data-limit-preset="25">$25</button>
+          <button type="button" class="preset-btn" data-limit-preset="40">$40</button>
+          <button type="button" class="preset-btn" data-limit-preset="50">$50</button>
+          <button type="button" class="preset-btn" data-limit-preset="75">$75</button>
+        </div>
+      </div>
+      <div style="padding:10px 12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font-size:12px;color:var(--text-2);margin-bottom:14px;">
+        💵 <strong>Manual Cash entry</strong> is included by standard—no card required to track cash purchases.
+      </div>
+      <button class="btn btn-primary btn-block" id="btnObNext">Next: Add Your Cards →</button>
+    </div>
+
+    <!-- Step 2: Cards + Alert Keywords/Numbers + Statement Date -->
+    <div id="onboardStep2" class="hidden">
+      <div class="card">
+        <div style="font-size:18px;font-weight:800;margin-bottom:4px;">Add your cards &amp; alert rules</div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:14px;">
+          Daily Cut only auto-logs a notification when it has a <strong>$</strong> amount <strong>AND</strong> matches a card's keyword or number below. Works across bank apps, Google Wallet, SMS, and email alerts—no noisy catch-all.
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Card Provider</label>
+            <select class="select" id="obCardBrand"></select>
+          </div>
+          <div class="field">
+            <label>Card Name</label>
+            <select class="select" id="obCardOption"></select>
+            <input class="input hidden" id="obCardCustomName" placeholder="e.g. Local Credit Union" style="margin-top:6px;">
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Card Type</label>
+            <div class="seg-group" style="width:100%;">
+              <button type="button" class="seg-btn active" data-ob-type="credit" style="flex:1;">💳 Credit</button>
+              <button type="button" class="seg-btn" data-ob-type="debit" style="flex:1;">🏦 Debit</button>
+            </div>
+          </div>
+          <div class="field" id="obStatementWrap">
+            <label>Statement Closing Day</label>
+            <select class="select" id="obStatementDay"></select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Alert Match Numbers</label>
+            <input class="input" id="obCardNumbers" placeholder="e.g. 4821">
+            <div class="field-hint">Last 4 digits (comma-separated if multiple)</div>
+          </div>
+          <div class="field">
+            <label>Alert Match Keywords</label>
+            <input class="input" id="obCardKeywords" placeholder="e.g. Chase, Freedom">
+            <div class="field-hint">Words in your alert text (comma-separated)</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-emerald btn-block" id="btnObAddCard">+ Add Card to My List</button>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div class="section-title">Your Added Cards</div>
+          <span id="obCardCount" class="pill">0 cards</span>
+        </div>
+        <div id="obCardsList"></div>
+        <div style="font-size:12px;color:var(--text-3);margin-top:6px;">+ <strong>Cash</strong> is always enabled for manual entry.</div>
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-outline" id="btnObBack" style="flex:1;">← Back</button>
+        <button type="button" class="btn btn-primary" id="btnObFinish" style="flex:2;">Start Using Daily Cut ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="app-shell">
   <div class="topbar">
     <div class="brand">
       <div class="brand-dot">$</div>
       <div>
-        <div class="brand-title">Daily Cut <span class="brand-badge">v5 APK</span></div>
+        <div class="brand-title">Daily Cut <span class="brand-badge">v6</span></div>
       </div>
     </div>
     <div class="topbar-actions">
@@ -274,18 +440,21 @@
   <!-- Native Notification Permission Banner -->
   <div id="permBanner" class="banner hidden">
     <div>
-      <div class="banner-text">Enable Native Card Auto-Capture</div>
-      <div class="banner-sub">Allow Daily Cut to read bank &amp; Wallet alerts directly — no MacroDroid needed.</div>
+      <div class="banner-text">Enable Card Alert Auto-Capture</div>
+      <div class="banner-sub">Matches notifications containing a $ amount + your card keywords or numbers.</div>
     </div>
     <button class="btn btn-primary btn-sm" id="btnGrantPerm">Enable</button>
   </div>
 
   <!-- TAB: TODAY -->
   <section id="tab-today">
+    <!-- Credit Card Statement Closing Confirmation Banner -->
+    <div id="statementBannerWrap"></div>
+
     <div class="card hero-wrap">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
         <span id="todayDateLabel" style="font-size:12px;font-weight:700;color:var(--text-3);"></span>
-        <span id="simBadge" class="pill pill-smoke hidden"></span>
+        <span id="simBadge" class="pill pill-amber hidden"></span>
       </div>
       <div class="ring-box">
         <svg viewBox="0 0 186 186">
@@ -300,42 +469,49 @@
       </div>
       <div class="formula-pill" id="heroFormula">$25.00 daily + $0.00 rollover = $25.00 limit</div>
 
-      <!-- 1-Tap Sweep Surplus -->
+      <!-- 1-Tap Reversible Sweep Surplus -->
       <div id="sweepBar" class="sweep-bar hidden">
         <div class="sweep-info">
           <div class="sweep-title" id="sweepTitle">Rollover Surplus Ready</div>
-          <div class="sweep-sub">Lock it into your Savings / Investment Jar &amp; reset rollover to $0</div>
+          <div class="sweep-sub">Bank into Savings Jar &amp; reset rollover to $0 (undoable anytime)</div>
         </div>
         <button class="btn btn-emerald btn-sm" id="btnSweep">Sweep</button>
       </div>
     </div>
 
-    <!-- Option 3: Motivation & Habit Dividend + Savings Jar -->
-    <div class="card" id="motivationCard">
-      <div class="section-head" style="margin-bottom:4px;">
-        <div class="section-title">Captured Savings &amp; Habit Jar</div>
-        <span id="streakPill" class="pill pill-refund">0-day streak</span>
-      </div>
-      <div style="font-size:26px;font-weight:800;color:var(--emerald);" id="totalJarValue">$0.00</div>
-      <div class="jar-grid">
-        <div class="stat-box">
-          <div class="stat-k">Swept Surplus</div>
-          <div class="stat-v" id="jarSwept">$0.00</div>
-          <div class="stat-s" id="jarSweepsCount">0 sweeps banked</div>
+    <!-- Savings Jar (Reversible Sweeps) -->
+    <div class="card" id="savingsCard">
+      <div class="section-head" style="margin-bottom:6px;">
+        <div class="section-title">Savings Jar</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline btn-xs hidden" id="btnUndoLastSweep">↩ Undo Last</button>
+          <button class="btn btn-outline btn-xs hidden" id="btnToggleSweepHistory">Manage</button>
         </div>
-        <div class="stat-box" id="habitBox">
-          <div class="stat-k" id="habitLabelBox">Smoke-Free Dividend</div>
-          <div class="stat-v" id="jarHabit">$0.00</div>
-          <div class="stat-s" id="habitRateSub">$9.00/day saved</div>
+      </div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div style="font-size:28px;font-weight:800;color:var(--emerald);font-variant-numeric:tabular-nums;" id="totalJarValue">$0.00</div>
+        <div style="font-size:12px;color:var(--text-2);font-weight:600;" id="jarSweepsCount">0 sweeps banked</div>
+      </div>
+
+      <!-- Expandable Sweep History + Custom Return -->
+      <div id="sweepHistoryPanel" class="sweep-history-list hidden">
+        <div style="font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;margin-bottom:4px;">Banked Sweeps — tap Unsweep to return to Rollover</div>
+        <div id="sweepHistoryRows"></div>
+        <div class="return-custom-row">
+          <input class="input" id="customReturnAmt" type="number" step="0.01" min="0.01" placeholder="Return partial $ to rollover" style="padding:7px 10px;font-size:12px;">
+          <button class="btn btn-outline btn-sm" id="btnReturnCustom" style="flex-shrink:0;">Return $</button>
         </div>
       </div>
     </div>
 
-    <!-- Today by Card -->
+    <!-- Today by Card + Quick Manual Cash -->
     <div class="card" style="padding:12px 14px;">
       <div class="section-head" style="margin-bottom:8px;">
-        <div class="section-title">Today by Card</div>
-        <button class="btn btn-primary btn-sm" id="btnOpenManual">+ Manual / Split</button>
+        <div class="section-title">Today by Payment</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline btn-sm" id="btnQuickCash">💵 Cash</button>
+          <button class="btn btn-primary btn-sm" id="btnOpenManual">+ Manual / Split</button>
+        </div>
       </div>
       <div id="todayCardsStrip" class="chip-strip"></div>
     </div>
@@ -352,21 +528,23 @@
     <!-- Optional Simulator / Tester -->
     <div class="card hidden" id="simCard">
       <div class="section-head">
-        <div class="section-title">Alert Simulator &amp; Rollover Tester</div>
+        <div class="section-title">Alert &amp; Statement Simulator</div>
         <button class="btn btn-outline btn-sm" id="btnBackRealToday">↩ Real Today</button>
       </div>
-      <div class="field">
-        <input class="input" id="simAlertInput" placeholder="e.g. Capital One: $12.45 at Weigel's on Savor">
+      <div class="field" style="margin-bottom:8px;">
+        <input class="input" id="simAlertInput" placeholder="e.g. Chase: $14.20 at Trader Joe's on card ending 4821">
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-primary btn-sm" id="btnSimParse">Parse Alert</button>
-        <button class="btn btn-outline btn-sm" id="btnSimRandom">⚡ Random Card Alert</button>
-        <button class="btn btn-emerald btn-sm" id="btnSimNextDay">⏭️ +1 Day Rollover</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="btnSimParse">Test Alert</button>
+        <button class="btn btn-outline btn-sm" id="btnSimMatch">✓ Sample Card Alert</button>
+        <button class="btn btn-outline btn-sm" id="btnSimSpam">✕ Sample $ Spam</button>
+        <button class="btn btn-emerald btn-sm" id="btnSimNextDay">⏭️ +1 Day</button>
       </div>
+      <div id="simLastResult" style="font-size:11px;color:var(--text-2);margin-top:8px;"></div>
     </div>
   </section>
 
-  <!-- TAB: MONTHLY -->
+  <!-- TAB: MONTHLY & STATEMENT CYCLES -->
   <section id="tab-monthly" class="hidden">
     <div class="card" style="padding:12px 14px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
@@ -379,7 +557,7 @@
       </div>
     </div>
 
-    <!-- Option 3: End-of-Month Pace Projection -->
+    <!-- End-of-Month Pace Projection -->
     <div id="paceBanner" class="banner emerald">
       <div>
         <div class="banner-text" id="paceHeadline">Monthly Pace Projection</div>
@@ -407,11 +585,17 @@
       </div>
     </div>
 
-    <!-- Spending by Card -->
+    <!-- Spending by Card (Statement Cycles vs Calendar Month) -->
     <div class="card">
-      <div class="section-head">
+      <div class="section-head" style="flex-wrap:wrap;">
         <div class="section-title">Spending by Card</div>
-        <button class="btn btn-outline btn-sm hidden" id="btnClearMonthCard">Clear Filter</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div class="seg-group">
+            <button class="seg-btn active" data-card-mode="cycle">Statement Cycles</button>
+            <button class="seg-btn" data-card-mode="month">Calendar Month</button>
+          </div>
+          <button class="btn btn-outline btn-xs hidden" id="btnClearMonthCard">Clear</button>
+        </div>
       </div>
       <div id="monthCardBars"></div>
     </div>
@@ -460,7 +644,7 @@
 <div class="modal-backdrop" id="modalManual">
   <div class="modal-sheet">
     <div class="modal-head">
-      <div class="modal-title">Add Purchase (Single or Split)</div>
+      <div class="modal-title" id="manualModalTitle">Add Purchase (Single or Split)</div>
       <button class="icon-btn" data-close="modalManual">✕</button>
     </div>
     <div class="row-2">
@@ -475,12 +659,12 @@
     </div>
     <div class="field">
       <label>Merchant / Note</label>
-      <input class="input" id="manMerchant" placeholder="e.g. Weigel's, Trader Joe's, Lunch">
+      <input class="input" id="manMerchant" placeholder="e.g. Trader Joe's, Coffee, Lunch">
     </div>
     <div class="field">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <label style="margin:0;">Payment Split</label>
-        <button class="btn btn-outline btn-sm" id="btnAddSplit">+ Add Split Card</button>
+        <label style="margin:0;">Payment Method / Split</label>
+        <button class="btn btn-outline btn-sm" id="btnAddSplit">+ Add Split</button>
       </div>
       <div id="splitRows"></div>
       <div id="splitValidation" style="font-size:12px;font-weight:700;margin-top:6px;"></div>
@@ -489,11 +673,11 @@
   </div>
 </div>
 
-<!-- MODAL: Settings & Native Capture Debugger -->
+<!-- MODAL: Settings & Card Match Rules -->
 <div class="modal-backdrop" id="modalSettings">
   <div class="modal-sheet">
     <div class="modal-head">
-      <div class="modal-title">Settings &amp; Native Capture</div>
+      <div class="modal-title">Settings &amp; Card Rules</div>
       <button class="icon-btn" data-close="modalSettings">✕</button>
     </div>
 
@@ -503,48 +687,25 @@
         <div class="section-title">Android Auto-Capture</div>
         <span id="nativePermStatus" class="pill">Checking...</span>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <div style="font-size:12px;color:var(--text-2);margin-bottom:10px;">
+        Captures notifications with a <strong>$</strong> amount that match any card's assigned <strong>keyword</strong> or <strong>number</strong> below.
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-primary btn-sm" id="btnOpenNotifSettings">Notification Access</button>
         <button class="btn btn-outline btn-sm" id="btnOpenBattery">Battery: Unrestricted</button>
-        <button class="btn btn-outline btn-sm" id="btnOpenRawLog">Recent Raw Alerts</button>
-      </div>
-      <div class="toggle-row" style="padding:6px 0 0;border:none;">
-        <div>
-          <div style="font-size:13px;font-weight:700;">Auto-capture any "$" alert</div>
-          <div style="font-size:11px;color:var(--text-3);">Catches all banks &amp; Google Wallet automatically</div>
-        </div>
-        <input type="checkbox" id="chkCaptureAll" style="width:20px;height:20px;">
+        <button class="btn btn-outline btn-sm" id="btnOpenRawLog">Recent Alerts Log</button>
       </div>
     </div>
 
     <!-- Daily Limit & Rollover -->
     <div class="row-2">
       <div class="field">
-        <label>Daily Base Limit ($)</label>
+        <label>Daily Spending Limit ($)</label>
         <input class="input" id="setBaseLimit" type="number" step="1" min="1">
       </div>
       <div class="field">
         <label>Rollover Balance ($)</label>
-        <input class="input" id="setRollover" type="number" step="0.01">
-      </div>
-    </div>
-
-    <!-- Habit / Smoke-Free Dividend -->
-    <div class="toggle-row">
-      <div>
-        <div style="font-size:14px;font-weight:700;">Habit / Smoke-Free Dividend</div>
-        <div style="font-size:12px;color:var(--text-3);">Tracks daily streak, quit savings &amp; c-store triggers</div>
-      </div>
-      <input type="checkbox" id="setHabitEnabled" style="width:20px;height:20px;">
-    </div>
-    <div class="row-2" style="margin-top:10px;" id="habitSettingsRow">
-      <div class="field">
-        <label>Habit Label</label>
-        <input class="input" id="setHabitName" placeholder="Smoke-Free">
-      </div>
-      <div class="field">
-        <label>Daily Dividend ($)</label>
-        <input class="input" id="setHabitRate" type="number" step="0.50" min="0">
+        <input class="input" id="setRollover" type="number" step="0.01" min="0">
       </div>
     </div>
 
@@ -558,23 +719,24 @@
     </div>
     <div class="toggle-row">
       <div>
-        <div style="font-size:14px;font-weight:700;">Show Alert Simulator on Today Tab</div>
-        <div style="font-size:12px;color:var(--text-3);">Test card parsing &amp; +1 day rollovers</div>
+        <div style="font-size:14px;font-weight:700;">Show Alert &amp; Statement Simulator</div>
+        <div style="font-size:12px;color:var(--text-3);">Test card matching, spam filtering &amp; +1 day rollovers</div>
       </div>
       <input type="checkbox" id="setShowSim" style="width:20px;height:20px;">
     </div>
 
-    <!-- 10-Brand Cards Manager -->
+    <!-- Cards Manager -->
     <div style="margin-top:14px;">
       <div class="section-head">
-        <div class="section-title">Your Cards (10 Popular Brands)</div>
+        <div class="section-title">Your Cards &amp; Alert Match Rules</div>
         <button class="btn btn-outline btn-sm" id="btnAddCard">+ Add Card</button>
       </div>
       <div id="settingsCardsList"></div>
     </div>
 
     <div style="display:flex;gap:8px;margin-top:14px;">
-      <button class="btn btn-primary btn-block" id="btnSaveSettings">Save Settings</button>
+      <button class="btn btn-outline" id="btnRerunSetup" style="flex:1;">Run Setup Wizard</button>
+      <button class="btn btn-primary" id="btnSaveSettings" style="flex:2;">Save Settings</button>
     </div>
   </div>
 </div>
@@ -583,11 +745,11 @@
 <div class="modal-backdrop" id="modalRawLog">
   <div class="modal-sheet">
     <div class="modal-head">
-      <div class="modal-title">Recent Raw Android Alerts</div>
+      <div class="modal-title">Recent $ Alerts Log</div>
       <button class="icon-btn" data-close="modalRawLog">✕</button>
     </div>
     <p style="font-size:12px;color:var(--text-2);margin-top:0;">
-      Every notification with a <strong>$</strong> sign intercepted by Android appears here. Tap <strong>Log Now</strong> to re-parse or <strong>Ignore App</strong> to mute noisy apps.
+      Shows recent notifications with a <strong>$</strong> amount and whether they matched a card rule or were skipped.
     </p>
     <div id="rawAlertsContainer"></div>
     <button class="btn btn-danger btn-sm" id="btnClearRawLog" style="margin-top:8px;">Clear Log</button>
@@ -596,7 +758,8 @@
 
 <script>
 (function() {
-  const STORAGE_KEY = 'daily_cut_v5_native_state';
+  const STORAGE_KEY = 'daily_cut_v6_native_state';
+  const LEGACY_V5_KEY = 'daily_cut_v5_native_state';
 
   const BRAND_CATALOG = {
     'Chase': ['Freedom Unlimited', 'Freedom Flex', 'Sapphire Preferred', 'Sapphire Reserve', 'Amazon Prime Visa', 'Debit'],
@@ -609,12 +772,11 @@
     'Apple': ['Apple Card', 'Apple Cash'],
     'PayPal / Venmo': ['PayPal Credit', 'PayPal Balance', 'Venmo Card'],
     'U.S. Bank': ['Cash+', 'Altitude Go', 'Shopper Cash'],
-    'Custom / Other': ['Primary Card', 'Credit Card', 'Debit Card']
+    'Cash App': ['Cash Card'],
+    'Custom / Other': ['Custom Card']
   };
 
-  const CATEGORIES = ['General', 'Food & Dining', 'Groceries', 'Gas / Convenience', 'Shopping', 'Coffee / Drinks', 'Bills / Fixed', 'Entertainment'];
-
-  const SMOKE_TRIGGER_REGEX = /weigel|shell|circle\s*k|pilot|marathon|exxon|mobil|bp\b|chevron|texaco|7-eleven|7\s*eleven|wawa|sheetz|quiktrip|love'?s|casey'?s|murphy|speedway|sunoco|valero|tobacco|smoke|vape|c-store|convenience/i;
+  const CATEGORIES = ['General', 'Food & Dining', 'Groceries', 'Gas / Fuel', 'Shopping', 'Coffee / Drinks', 'Bills / Fixed', 'Entertainment'];
 
   const nativeBridge = window.DailyCutNative || null;
 
@@ -632,58 +794,164 @@
   function escapeHtml(s) {
     return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   }
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+  function ordinal(n) {
+    const num = Number(n);
+    const s = ['th', 'st', 'nd', 'rd'];
+    const v = num % 100;
+    return num + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+  function parseCommaList(str) {
+    return String(str || '').split(',').map(s => s.trim()).filter(Boolean);
+  }
+  function parseNumberList(str) {
+    return String(str || '').split(',').map(s => s.replace(/\D/g, '').trim()).filter(s => s.length >= 2);
+  }
+  function defaultKeywordsFor(brand, option) {
+    const out = [];
+    if (brand && brand !== 'Custom / Other') out.push(brand);
+    if (option && !/^(Debit|Custom Card|Primary Card|Credit Card|Debit Card)$/i.test(option)) {
+      const shortOpt = option.split(' ')[0];
+      if (shortOpt.length >= 4 && !out.some(k => k.toLowerCase() === shortOpt.toLowerCase())) {
+        out.push(option);
+      }
+    }
+    return out;
   }
 
+  let toastUndoHandler = null;
+  function showToast(msg, onUndo = null) {
+    const t = document.getElementById('toast');
+    const txt = document.getElementById('toastText');
+    const btn = document.getElementById('toastUndoBtn');
+    txt.textContent = msg;
+    toastUndoHandler = typeof onUndo === 'function' ? onUndo : null;
+    btn.classList.toggle('hidden', !toastUndoHandler);
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      t.classList.remove('show');
+      toastUndoHandler = null;
+    }, onUndo ? 5500 : 3000);
+  }
+  document.getElementById('toastUndoBtn').addEventListener('click', () => {
+    if (toastUndoHandler) {
+      const fn = toastUndoHandler;
+      toastUndoHandler = null;
+      document.getElementById('toast').classList.remove('show');
+      fn();
+    }
+  });
+
   function defaultState() {
-    const today = localDateStr(0);
     return {
+      setupComplete: false,
       baseDailyLimit: 25,
       rolloverBalance: 0,
-      lastActiveDate: today,
+      lastActiveDate: localDateStr(0),
       dayOffset: 0,
       darkMode: false,
       showSimulator: false,
-      habitEnabled: true,
-      habitName: 'Smoke-Free',
-      habitDailyRate: 9,
-      habitStreakDays: 0,
-      habitBankedDollars: 0,
       sweptSavingsTotal: 0,
       sweeps: [],
-      cards: [
-        { id: 'c1', brand: 'Chase', option: 'Freedom Unlimited', last4: '' },
-        { id: 'c2', brand: 'Capital One', option: 'Savor', last4: '' }
-      ],
+      statementPrompted: {},
+      cards: [],
       merchantMemory: {},
       transactions: []
+    };
+  }
+
+  function normalizeCard(c) {
+    const brand = c.brand || 'Custom / Other';
+    const option = c.option || 'Custom Card';
+    const inferredType = c.type || (/debit|checking|cash card|apple cash|balance/i.test(option) ? 'debit' : 'credit');
+    const numbers = Array.isArray(c.numbers)
+      ? c.numbers.map(x => String(x).replace(/\D/g, '')).filter(x => x.length >= 2)
+      : (c.last4 ? [String(c.last4).replace(/\D/g, '')].filter(x => x.length >= 2) : []);
+    const keywords = Array.isArray(c.keywords)
+      ? c.keywords.map(x => String(x).trim()).filter(Boolean)
+      : defaultKeywordsFor(brand, option);
+    const statementDay = inferredType === 'credit' && Number.isFinite(Number(c.statementDay)) && Number(c.statementDay) >= 1
+      ? Math.min(31, Math.max(1, Math.round(Number(c.statementDay))))
+      : null;
+    return {
+      id: c.id || ('c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
+      brand,
+      option,
+      type: inferredType,
+      statementDay,
+      numbers,
+      keywords
     };
   }
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      return Object.assign(defaultState(), parsed);
-    } catch (_) {
-      return defaultState();
-    }
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(defaultState(), parsed);
+        merged.cards = (merged.cards || []).map(normalizeCard);
+        merged.sweeps = (merged.sweeps || []).map((s, idx) => Object.assign({
+          id: s.id || ('sw-mig-' + idx),
+          date: s.date || localDateStr(0),
+          amount: Number(s.amount) || 0,
+          note: s.note || 'Manual sweep'
+        }, s));
+        merged.sweptSavingsTotal = Number(merged.sweeps.reduce((sum, s) => sum + (Number(s.amount) || 0), 0).toFixed(2));
+        return merged;
+      }
+      // Smooth migration from v5 if user upgraded in place on Android
+      const legacyRaw = localStorage.getItem(LEGACY_V5_KEY);
+      if (legacyRaw) {
+        const old = JSON.parse(legacyRaw);
+        const migrated = defaultState();
+        migrated.setupComplete = true;
+        migrated.baseDailyLimit = Number(old.baseDailyLimit) || 25;
+        migrated.rolloverBalance = Number(old.rolloverBalance) || 0;
+        migrated.lastActiveDate = old.lastActiveDate || localDateStr(0);
+        migrated.darkMode = !!old.darkMode;
+        migrated.showSimulator = !!old.showSimulator;
+        migrated.cards = (old.cards || []).map(normalizeCard);
+        migrated.merchantMemory = old.merchantMemory || {};
+        migrated.transactions = (old.transactions || []).map(t => ({
+          id: t.id,
+          date: t.date,
+          timestamp: t.timestamp,
+          merchant: t.merchant,
+          amount: Number(t.amount) || 0,
+          category: t.category || 'General',
+          splits: t.splits || [],
+          refunded: !!t.refunded,
+          source: t.source || 'manual',
+          rawText: t.rawText || ''
+        }));
+        migrated.sweeps = (old.sweeps || []).map((s, idx) => ({
+          id: s.id || ('sw-v5-' + idx),
+          date: s.date || localDateStr(0),
+          amount: Number(s.amount) || 0,
+          note: s.note || 'Swept rollover'
+        }));
+        migrated.sweptSavingsTotal = Number(migrated.sweeps.reduce((sum, s) => sum + s.amount, 0).toFixed(2));
+        return migrated;
+      }
+    } catch (_) {}
+    return defaultState();
   }
 
   let state = loadState();
   let activeTab = 'today';
   let selectedMonth = localDateStr(state.dayOffset).slice(0, 7);
+  let monthCardMode = 'cycle';
   let monthCardFilter = null;
   let historyCardFilter = 'ALL';
+  let sweepHistoryOpen = false;
+  let simRawLog = [];
 
   function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+    syncNativeCardRules();
   }
 
   function currentDateStr() {
@@ -692,13 +960,83 @@
 
   function cardDisplayName(c) {
     const base = c.brand === 'Custom / Other' ? c.option : `${c.brand} ${c.option}`;
-    return c.last4 ? `${base} •${c.last4}` : base;
+    const firstNum = (c.numbers && c.numbers.length) ? c.numbers[0] : '';
+    return firstNum ? `${base} •${firstNum}` : base;
   }
 
   function allPaymentNames() {
     const list = state.cards.map(cardDisplayName);
     list.push('Cash');
     return list;
+  }
+
+  function syncNativeCardRules() {
+    if (!nativeBridge || !nativeBridge.saveCaptureSettings) return;
+    try {
+      const cardRules = state.cards.map(c => ({
+        id: c.id,
+        name: cardDisplayName(c),
+        keywords: c.keywords || [],
+        numbers: c.numbers || []
+      }));
+      nativeBridge.saveCaptureSettings(JSON.stringify({ cardRules }));
+    } catch (_) {}
+  }
+
+  // Statement Cycle Calculation
+  function clampedDateObj(year, month1to12, day) {
+    const maxDay = new Date(year, month1to12, 0).getDate();
+    return new Date(year, month1to12 - 1, Math.min(day, maxDay));
+  }
+  function dateObjToStr(d) {
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+  function fmtShortDate(ds) {
+    const d = new Date(ds + 'T12:00:00');
+    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  }
+  function getStatementCycle(statementDay, refDateStr) {
+    const day = Math.min(31, Math.max(1, Number(statementDay) || 1));
+    const [y, m, d] = refDateStr.split('-').map(Number);
+    const refObj = new Date(y, m - 1, d);
+    const thisMonthClose = clampedDateObj(y, m, day);
+
+    let cycleEndObj, prevCloseObj;
+    if (refObj <= thisMonthClose) {
+      cycleEndObj = thisMonthClose;
+      const pm = m === 1 ? 12 : m - 1;
+      const py = m === 1 ? y - 1 : y;
+      prevCloseObj = clampedDateObj(py, pm, day);
+    } else {
+      prevCloseObj = thisMonthClose;
+      const nm = m === 12 ? 1 : m + 1;
+      const ny = m === 12 ? y + 1 : y;
+      cycleEndObj = clampedDateObj(ny, nm, day);
+    }
+
+    const cycleStartObj = new Date(prevCloseObj.getTime() + 86400000);
+    const startStr = dateObjToStr(cycleStartObj);
+    const endStr = dateObjToStr(cycleEndObj);
+    const daysLeft = Math.round((cycleEndObj - refObj) / 86400000);
+    return {
+      startStr,
+      endStr,
+      daysLeft,
+      isClosingToday: endStr === refDateStr,
+      label: `${fmtShortDate(startStr)} – ${fmtShortDate(endStr)}`
+    };
+  }
+
+  function sumCardSpendInRange(cardName, startStr, endStr) {
+    let total = 0;
+    state.transactions.forEach(t => {
+      if (t.refunded) return;
+      if (t.date < startStr || t.date > endStr) return;
+      (t.splits || []).forEach(s => {
+        if (s.card === cardName) total += (Number(s.amount) || 0);
+      });
+    });
+    return Number(total.toFixed(2));
   }
 
   function applyTheme() {
@@ -723,21 +1061,11 @@
 
       for (let i = 0; i < diffDays; i++) {
         const dayDate = new Date(d1.getTime() + i * 86400000);
-        const ds = `${dayDate.getFullYear()}-${pad(dayDate.getMonth() + 1)}-${pad(dayDate.getDate())}`;
+        const ds = dateObjToStr(dayDate);
         const spent = sumDaySpend(ds);
         const dayLimit = state.baseDailyLimit + state.rolloverBalance;
         const remaining = dayLimit - spent;
         state.rolloverBalance = Math.max(0, Number(remaining.toFixed(2)));
-
-        if (state.habitEnabled) {
-          const smokedThatDay = state.transactions.some(t => t.date === ds && !t.refunded && t.boughtSmokes);
-          if (!smokedThatDay) {
-            state.habitStreakDays += 1;
-            state.habitBankedDollars = Number((state.habitBankedDollars + state.habitDailyRate).toFixed(2));
-          } else {
-            state.habitStreakDays = 0;
-          }
-        }
       }
       state.lastActiveDate = today;
       saveState();
@@ -754,38 +1082,56 @@
     return String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 28);
   }
 
-  function detectCardFromAlert(rawText, appName) {
-    const combined = `${rawText || ''} ${appName || ''}`.toLowerCase();
+  // Strict Card-Rule Matcher (mirrors AlertStorage.matchCardRule in Kotlin)
+  function matchCardFromAlert(rawText, appName = '') {
+    const haystack = `${rawText || ''} ${appName || ''}`;
+    const lower = haystack.toLowerCase();
+
+    // Pass 1: assigned card numbers take priority
     for (const c of state.cards) {
-      if (c.last4 && combined.includes(c.last4.toLowerCase())) {
-        return cardDisplayName(c);
+      for (const num of (c.numbers || [])) {
+        const clean = String(num).replace(/\D/g, '');
+        if (clean.length < 2) continue;
+        const escaped = clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`(?:^|\\D)${escaped}(?:\\D|$)`);
+        if (re.test(haystack)) {
+          return { cardId: c.id, cardName: cardDisplayName(c), matchedBy: `number:${clean}` };
+        }
       }
     }
+
+    // Pass 2: assigned keywords (case-insensitive)
     for (const c of state.cards) {
-      const optWords = c.option.toLowerCase().split(/\s+/).filter(w => w.length > 3);
-      if (optWords.some(w => combined.includes(w))) {
-        return cardDisplayName(c);
+      for (const kw of (c.keywords || [])) {
+        const clean = String(kw).trim();
+        if (clean.length < 2) continue;
+        if (lower.includes(clean.toLowerCase())) {
+          return { cardId: c.id, cardName: cardDisplayName(c), matchedBy: `keyword:${clean}` };
+        }
       }
     }
-    for (const c of state.cards) {
-      const b = c.brand.toLowerCase();
-      if (b === 'capital one' && /cap\s*one|capital\s*one|quicksilver|savor|venture/.test(combined)) return cardDisplayName(c);
-      if (b === 'american express' && /amex|american\s*express/.test(combined)) return cardDisplayName(c);
-      if (b === 'bank of america' && /bofa|bank\s*of\s*america/.test(combined)) return cardDisplayName(c);
-      if (b === 'wells fargo' && /wells\s*fargo/.test(combined)) return cardDisplayName(c);
-      if (b === 'paypal / venmo' && /paypal|venmo/.test(combined)) return cardDisplayName(c);
-      if (b === 'u.s. bank' && /u\.?s\.?\s*bank/.test(combined)) return cardDisplayName(c);
-      if (combined.includes(b)) return cardDisplayName(c);
-    }
-    return state.cards.length ? cardDisplayName(state.cards[0]) : 'Cash';
+
+    return null;
   }
 
-  function parseAlertText(rawText, appName = '') {
+  function parseAlertText(rawText, appName = '', preMatchedCardId = null, preMatchedBy = '') {
     const text = String(rawText || '').trim();
     const amtMatch = text.match(/\$\s*(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)/);
-    if (!amtMatch) return null;
+    if (!amtMatch) return { ignored: true, reason: 'No $ dollar amount found' };
     const amount = parseFloat(amtMatch[1].replace(/,/g, ''));
-    if (!amount || amount <= 0) return null;
+    if (!amount || amount <= 0) return { ignored: true, reason: 'Invalid $ amount' };
+
+    let match = null;
+    if (preMatchedCardId) {
+      const found = state.cards.find(c => c.id === preMatchedCardId);
+      if (found) match = { cardId: found.id, cardName: cardDisplayName(found), matchedBy: preMatchedBy || 'rule' };
+    }
+    if (!match) {
+      match = matchCardFromAlert(text, appName);
+    }
+    if (!match) {
+      return { ignored: true, amount, reason: 'No configured card keyword or number matched' };
+    }
 
     let merchant = '';
     const atMatch = text.match(/(?:\bat\b|\bto\b|\bfrom\b)\s+([A-Za-z0-9&'’.\-\/\s]{2,36})/i);
@@ -797,23 +1143,21 @@
     }
     if (!merchant) merchant = appName || 'Card Purchase';
 
-    const card = detectCardFromAlert(text, appName);
     const mKey = normalizeMerchantKey(merchant);
-    const isSmokeTrigger = SMOKE_TRIGGER_REGEX.test(merchant) || SMOKE_TRIGGER_REGEX.test(text);
-    const rememberedCat = state.merchantMemory[mKey];
-    const category = rememberedCat || (isSmokeTrigger ? 'Gas / Convenience' : 'General');
+    const category = state.merchantMemory[mKey] || 'General';
 
     return {
+      ignored: false,
       amount: Number(amount.toFixed(2)),
       merchant,
-      card,
+      card: match.cardName,
+      matchedBy: match.matchedBy,
       category,
-      isSmokeTrigger,
       rawText: text
     };
   }
 
-  function addTransaction({ amount, merchant, category, splits, isSmokeTrigger = false, source = 'manual', rawText = '' }) {
+  function addTransaction({ amount, merchant, category, splits, source = 'manual', rawText = '', matchedBy = '' }) {
     const today = currentDateStr();
     const tx = {
       id: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
@@ -822,12 +1166,11 @@
       merchant: merchant || 'Purchase',
       amount: Number(Number(amount).toFixed(2)),
       category: category || 'General',
-      splits: splits && splits.length ? splits : [{ card: allPaymentNames()[0], amount: Number(Number(amount).toFixed(2)) }],
-      isSmokeTrigger: !!isSmokeTrigger || SMOKE_TRIGGER_REGEX.test(merchant || ''),
-      boughtSmokes: false,
+      splits: splits && splits.length ? splits : [{ card: 'Cash', amount: Number(Number(amount).toFixed(2)) }],
       refunded: false,
       source,
-      rawText
+      rawText,
+      matchedBy
     };
     const mKey = normalizeMerchantKey(tx.merchant);
     if (mKey && tx.category && tx.category !== 'General') {
@@ -839,6 +1182,59 @@
     return tx;
   }
 
+  // Reversible Sweep Helpers
+  function performSweep(note = 'Manual sweep') {
+    if (state.rolloverBalance <= 0) return null;
+    const amt = Number(state.rolloverBalance.toFixed(2));
+    const sw = {
+      id: 'sw-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+      date: currentDateStr(),
+      amount: amt,
+      note
+    };
+    state.sweeps.unshift(sw);
+    state.sweptSavingsTotal = Number(state.sweeps.reduce((s, x) => s + x.amount, 0).toFixed(2));
+    state.rolloverBalance = 0;
+    saveState();
+    renderAll();
+    showToast(`Swept ${fmtMoney(amt)} to Savings Jar`, () => undoSweepById(sw.id));
+    return sw;
+  }
+
+  function undoSweepById(sweepId) {
+    const idx = state.sweeps.findIndex(s => s.id === sweepId);
+    if (idx === -1) return;
+    const [removed] = state.sweeps.splice(idx, 1);
+    state.rolloverBalance = Number((state.rolloverBalance + removed.amount).toFixed(2));
+    state.sweptSavingsTotal = Number(state.sweeps.reduce((s, x) => s + x.amount, 0).toFixed(2));
+    saveState();
+    renderAll();
+    showToast(`Returned ${fmtMoney(removed.amount)} back to Rollover`);
+  }
+
+  function returnCustomFromJar(amount) {
+    const amt = Number(Number(amount).toFixed(2));
+    if (!amt || amt <= 0) { showToast('Enter a valid amount'); return; }
+    if (amt > state.sweptSavingsTotal + 0.001) { showToast('Exceeds Savings Jar balance'); return; }
+    let remainingToPull = amt;
+    // Deduct from most recent sweeps cleanly
+    for (let i = 0; i < state.sweeps.length && remainingToPull > 0.001; ) {
+      if (state.sweeps[i].amount <= remainingToPull + 0.001) {
+        remainingToPull = Number((remainingToPull - state.sweeps[i].amount).toFixed(2));
+        state.sweeps.splice(i, 1);
+      } else {
+        state.sweeps[i].amount = Number((state.sweeps[i].amount - remainingToPull).toFixed(2));
+        remainingToPull = 0;
+        i++;
+      }
+    }
+    state.rolloverBalance = Number((state.rolloverBalance + amt).toFixed(2));
+    state.sweptSavingsTotal = Number(state.sweeps.reduce((s, x) => s + x.amount, 0).toFixed(2));
+    saveState();
+    renderAll();
+    showToast(`Returned ${fmtMoney(amt)} to Rollover`);
+  }
+
   function ingestNativePendingAlerts() {
     if (!nativeBridge || !nativeBridge.consumePendingAlerts) return;
     try {
@@ -847,16 +1243,21 @@
       if (!arr.length) return;
       let added = 0;
       arr.forEach(item => {
-        const parsed = parseAlertText(item.rawText || item.text || '', item.appName || '');
-        if (parsed) {
+        const parsed = parseAlertText(
+          item.rawText || item.text || '',
+          item.appName || '',
+          item.matchedCardId || null,
+          item.matchedBy || ''
+        );
+        if (parsed && !parsed.ignored) {
           addTransaction({
             amount: parsed.amount,
             merchant: parsed.merchant,
             category: parsed.category,
             splits: [{ card: parsed.card, amount: parsed.amount }],
-            isSmokeTrigger: parsed.isSmokeTrigger,
             source: 'native-alert',
-            rawText: parsed.rawText
+            rawText: parsed.rawText,
+            matchedBy: parsed.matchedBy
           });
           added++;
         }
@@ -892,12 +1293,50 @@
     if (!nativeBridge) {
       banner.classList.add('hidden');
       statusPill.textContent = 'Browser Preview';
+      statusPill.className = 'pill pill-card';
       return;
     }
     const granted = !!nativeBridge.hasNotificationPermission();
     banner.classList.toggle('hidden', granted);
     statusPill.textContent = granted ? 'Active ✓' : 'Needs Access';
-    statusPill.className = 'pill ' + (granted ? 'pill-refund' : 'pill-smoke');
+    statusPill.className = 'pill ' + (granted ? 'pill-refund' : 'pill-amber');
+  }
+
+  function renderStatementBanners() {
+    const wrap = document.getElementById('statementBannerWrap');
+    const today = currentDateStr();
+    const closingCards = state.cards.filter(c => c.type === 'credit' && c.statementDay).map(c => {
+      const cycle = getStatementCycle(c.statementDay, today);
+      const key = `${c.id}:${cycle.endStr}`;
+      return { card: c, cycle, key };
+    }).filter(item => item.cycle.isClosingToday && !state.statementPrompted[item.key]);
+
+    if (!closingCards.length) {
+      wrap.innerHTML = '';
+      return;
+    }
+
+    wrap.innerHTML = closingCards.map(({ card, cycle, key }) => {
+      const cName = cardDisplayName(card);
+      const cycleSpend = sumCardSpendInRange(cName, cycle.startStr, cycle.endStr);
+      const hasRoll = state.rolloverBalance > 0;
+      return `
+        <div class="banner blue">
+          <div>
+            <div class="banner-text">📅 Statement Closes Today · ${escapeHtml(cName)}</div>
+            <div class="banner-sub">
+              Billing cycle ${cycle.label} · <strong>${fmtMoney(cycleSpend)}</strong> spent this cycle.
+              ${hasRoll
+                ? ` Confirm sweeping your <strong>${fmtMoney(state.rolloverBalance)}</strong> rollover to Savings Jar for a clean reset?`
+                : ' Rollover is already $0.00—ready for the new billing cycle.'}
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+            ${hasRoll ? `<button class="btn btn-emerald btn-sm" data-stmt-sweep="${escapeHtml(key)}" data-stmt-card="${escapeHtml(cName)}">Confirm Sweep (${fmtMoney(state.rolloverBalance)})</button>` : ''}
+            <button class="btn btn-outline btn-sm" data-stmt-skip="${escapeHtml(key)}">${hasRoll ? 'Keep Rollover' : 'Got It'}</button>
+          </div>
+        </div>`;
+    }).join('');
   }
 
   function renderToday() {
@@ -910,6 +1349,8 @@
     } else {
       simBadge.classList.add('hidden');
     }
+
+    renderStatementBanners();
 
     const spent = sumDaySpend(today);
     const limit = Number((state.baseDailyLimit + state.rolloverBalance).toFixed(2));
@@ -939,28 +1380,29 @@
       sweepBar.classList.add('hidden');
     }
 
-    // Motivation & Savings Jar
-    const habitAmt = state.habitEnabled ? state.habitBankedDollars : 0;
-    const totalJar = Number((state.sweptSavingsTotal + habitAmt).toFixed(2));
-    document.getElementById('totalJarValue').textContent = fmtMoney(totalJar);
-    document.getElementById('jarSwept').textContent = fmtMoney(state.sweptSavingsTotal);
+    // Savings Jar (Reversible)
+    document.getElementById('totalJarValue').textContent = fmtMoney(state.sweptSavingsTotal);
     document.getElementById('jarSweepsCount').textContent = `${state.sweeps.length} sweep${state.sweeps.length === 1 ? '' : 's'} banked`;
+    const hasSweeps = state.sweeps.length > 0;
+    document.getElementById('btnUndoLastSweep').classList.toggle('hidden', !hasSweeps);
+    const toggleBtn = document.getElementById('btnToggleSweepHistory');
+    toggleBtn.classList.toggle('hidden', !hasSweeps);
+    toggleBtn.textContent = sweepHistoryOpen ? 'Hide' : 'Manage / Unsweep';
 
-    const habitBox = document.getElementById('habitBox');
-    const streakPill = document.getElementById('streakPill');
-    if (state.habitEnabled) {
-      habitBox.classList.remove('hidden');
-      streakPill.classList.remove('hidden');
-      streakPill.textContent = `${state.habitStreakDays}-day ${state.habitName} streak`;
-      document.getElementById('habitLabelBox').textContent = `${state.habitName} Dividend`;
-      document.getElementById('jarHabit').textContent = fmtMoney(state.habitBankedDollars);
-      document.getElementById('habitRateSub').textContent = `${fmtMoney(state.habitDailyRate)}/day saved`;
-    } else {
-      habitBox.classList.add('hidden');
-      streakPill.classList.add('hidden');
+    const histPanel = document.getElementById('sweepHistoryPanel');
+    histPanel.classList.toggle('hidden', !hasSweeps || !sweepHistoryOpen);
+    if (hasSweeps && sweepHistoryOpen) {
+      document.getElementById('sweepHistoryRows').innerHTML = state.sweeps.map(s => `
+        <div class="sweep-hist-row">
+          <div>
+            <strong>${fmtMoney(s.amount)}</strong>
+            <span style="color:var(--text-3);margin-left:6px;">${escapeHtml(s.date)} · ${escapeHtml(s.note || 'Sweep')}</span>
+          </div>
+          <button class="btn btn-outline btn-xs" data-unsweep-id="${escapeHtml(s.id)}">↩ Unsweep</button>
+        </div>`).join('');
     }
 
-    // Today by Card strip
+    // Today by Payment strip
     const todayTxs = state.transactions.filter(t => t.date === today);
     const byCard = {};
     todayTxs.filter(t => !t.refunded).forEach(t => {
@@ -990,10 +1432,8 @@
 
   function renderTxRow(tx) {
     const cardsText = (tx.splits || []).map(s => tx.splits.length > 1 ? `${s.card} (${fmtMoney(s.amount)})` : s.card).join(' + ');
-    const smokeBtn = (state.habitEnabled && tx.isSmokeTrigger && !tx.refunded)
-      ? `<span class="pill ${tx.boughtSmokes ? 'pill-smoked' : 'pill-smoke'}" data-action="toggle-smoke" data-id="${tx.id}">${tx.boughtSmokes ? '🚬 Bought Smokes' : '⛽ Gas / Drink'}</span>`
-      : '';
     const refundBadge = tx.refunded ? `<span class="pill pill-refund">Refunded</span>` : '';
+    const matchBadge = tx.matchedBy ? `<span class="pill" title="Matched rule">⚡ ${escapeHtml(tx.matchedBy)}</span>` : '';
     return `
       <div class="tx-row">
         <div class="tx-main">
@@ -1001,15 +1441,15 @@
           <div class="tx-meta">
             <span class="pill pill-card">${escapeHtml(cardsText)}</span>
             <span class="pill" data-action="cycle-cat" data-id="${tx.id}" style="cursor:pointer;">${escapeHtml(tx.category)}</span>
-            ${smokeBtn}
+            ${matchBadge}
             <span>${tx.date}</span>
           </div>
         </div>
         <div class="tx-right">
           <div class="tx-amt ${tx.refunded ? 'refunded' : ''}">${fmtMoney(tx.amount)}</div>
           <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:4px;">
-            <button class="btn btn-outline btn-sm" style="padding:3px 7px;font-size:11px;" data-action="toggle-refund" data-id="${tx.id}">${tx.refunded ? 'Restore' : 'Refund'}</button>
-            <button class="btn btn-danger btn-sm" style="padding:3px 7px;font-size:11px;" data-action="delete-tx" data-id="${tx.id}">✕</button>
+            <button class="btn btn-outline btn-xs" data-action="toggle-refund" data-id="${tx.id}">${tx.refunded ? 'Restore' : 'Refund'}</button>
+            <button class="btn btn-danger btn-xs" data-action="delete-tx" data-id="${tx.id}">✕</button>
           </div>
         </div>
       </div>`;
@@ -1055,23 +1495,68 @@
     document.getElementById('mAllowance').textContent = `${fmtMoney(monthlyAllowance)} (${daysInMonth}d × ${fmtMoney(state.baseDailyLimit)})`;
     document.getElementById('monthSavingsRate').textContent = `${savingsRate}% saved`;
 
-    // By Card
-    const cardTotals = {};
-    monthTxs.forEach(t => (t.splits || []).forEach(s => {
-      cardTotals[s.card] = (cardTotals[s.card] || 0) + s.amount;
-    }));
-    const cardEl = document.getElementById('monthCardBars');
+    // Card mode toggle state
+    document.querySelectorAll('[data-card-mode]').forEach(b => {
+      b.classList.toggle('active', b.dataset.cardMode === monthCardMode);
+    });
     document.getElementById('btnClearMonthCard').classList.toggle('hidden', !monthCardFilter);
-    const cardEntries = Object.entries(cardTotals).sort((a, b) => b[1] - a[1]);
-    if (!cardEntries.length) {
-      cardEl.innerHTML = `<div class="empty">No card spending recorded for ${label}.</div>`;
-    } else {
-      const maxVal = cardEntries[0][1] || 1;
-      cardEl.innerHTML = cardEntries.map(([c, amt]) => `
-        <div class="bar-row" data-month-card="${escapeHtml(c)}">
-          <div class="bar-head"><span>${escapeHtml(c)} ${monthCardFilter === c ? '(Filtered)' : ''}</span><span>${fmtMoney(amt)}</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((amt / maxVal) * 100)}%;background:var(--blue);"></div></div>
+
+    const cardEl = document.getElementById('monthCardBars');
+    if (monthCardMode === 'cycle') {
+      const refStr = isCurrentMonth ? todayStr : `${selectedMonth}-${pad(daysInMonth)}`;
+      const entries = [];
+      state.cards.forEach(c => {
+        const cName = cardDisplayName(c);
+        if (c.type === 'credit' && c.statementDay) {
+          const cyc = getStatementCycle(c.statementDay, refStr);
+          const amt = sumCardSpendInRange(cName, cyc.startStr, cyc.endStr);
+          const dueLabel = cyc.isClosingToday ? 'Closes today!' : `${cyc.daysLeft}d left`;
+          entries.push({
+            name: cName,
+            amt,
+            sub: `Statement cycle ${cyc.label} · ${dueLabel} (${ordinal(c.statementDay)})`
+          });
+        } else {
+          const mStart = `${selectedMonth}-01`;
+          const mEnd = `${selectedMonth}-${pad(daysInMonth)}`;
+          const amt = sumCardSpendInRange(cName, mStart, mEnd);
+          entries.push({
+            name: cName,
+            amt,
+            sub: `${c.type === 'debit' ? 'Debit' : 'Credit (no statement day)'} · ${label}`
+          });
+        }
+      });
+      const mStart = `${selectedMonth}-01`;
+      const mEnd = `${selectedMonth}-${pad(daysInMonth)}`;
+      const cashAmt = sumCardSpendInRange('Cash', mStart, mEnd);
+      if (cashAmt > 0 || !entries.length) {
+        entries.push({ name: 'Cash', amt: cashAmt, sub: `Cash · ${label}` });
+      }
+      entries.sort((a, b) => b.amt - a.amt);
+      const maxVal = Math.max(1, ...entries.map(e => e.amt));
+      cardEl.innerHTML = entries.map(e => `
+        <div class="bar-row" data-month-card="${escapeHtml(e.name)}">
+          <div class="bar-head"><span>${escapeHtml(e.name)} ${monthCardFilter === e.name ? '(Filtered)' : ''}</span><span>${fmtMoney(e.amt)}</span></div>
+          <div class="bar-sub">${escapeHtml(e.sub)}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round((e.amt / maxVal) * 100)}%;background:var(--blue);"></div></div>
         </div>`).join('');
+    } else {
+      const cardTotals = {};
+      monthTxs.forEach(t => (t.splits || []).forEach(s => {
+        cardTotals[s.card] = (cardTotals[s.card] || 0) + s.amount;
+      }));
+      const cardEntries = Object.entries(cardTotals).sort((a, b) => b[1] - a[1]);
+      if (!cardEntries.length) {
+        cardEl.innerHTML = `<div class="empty">No card spending recorded for ${label}.</div>`;
+      } else {
+        const maxVal = cardEntries[0][1] || 1;
+        cardEl.innerHTML = cardEntries.map(([c, amt]) => `
+          <div class="bar-row" data-month-card="${escapeHtml(c)}">
+            <div class="bar-head"><span>${escapeHtml(c)} ${monthCardFilter === c ? '(Filtered)' : ''}</span><span>${fmtMoney(amt)}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((amt / maxVal) * 100)}%;background:var(--blue);"></div></div>
+          </div>`).join('');
+      }
     }
 
     // By Category
@@ -1148,16 +1633,171 @@
     renderAll();
   }
 
-  // Split Payment Modal helpers
+  // ============================================
+  // ONBOARDING WIZARD
+  // ============================================
+  let obCards = [];
+  let obCardType = 'credit';
+
+  function populateStatementSelect(selEl, selectedVal = 15) {
+    let html = `<option value="">Not set</option>`;
+    for (let d = 1; d <= 31; d++) {
+      html += `<option value="${d}" ${Number(selectedVal) === d ? 'selected' : ''}>${ordinal(d)} of month</option>`;
+    }
+    selEl.innerHTML = html;
+  }
+
+  function initOnboardingBrandSelects() {
+    const brandSel = document.getElementById('obCardBrand');
+    brandSel.innerHTML = Object.keys(BRAND_CATALOG).map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+    populateStatementSelect(document.getElementById('obStatementDay'), 15);
+    updateObOptionSelect();
+  }
+
+  function updateObOptionSelect() {
+    const brand = document.getElementById('obCardBrand').value;
+    const optSel = document.getElementById('obCardOption');
+    const customInput = document.getElementById('obCardCustomName');
+    const opts = BRAND_CATALOG[brand] || ['Custom Card'];
+    optSel.innerHTML = opts.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+    const isCustom = brand === 'Custom / Other';
+    customInput.classList.toggle('hidden', !isCustom);
+    const chosenOpt = isCustom ? (customInput.value.trim() || 'Custom Card') : opts[0];
+    document.getElementById('obCardKeywords').value = defaultKeywordsFor(brand, chosenOpt).join(', ');
+    // Auto-select debit if option sounds like debit
+    setObCardType(/debit|checking|cash card|apple cash|balance/i.test(chosenOpt) ? 'debit' : 'credit');
+  }
+
+  function setObCardType(type) {
+    obCardType = type;
+    document.querySelectorAll('[data-ob-type]').forEach(b => b.classList.toggle('active', b.dataset.obType === type));
+    document.getElementById('obStatementWrap').classList.toggle('hidden', type !== 'credit');
+  }
+
+  function renderObCardsList() {
+    document.getElementById('obCardCount').textContent = `${obCards.length} card${obCards.length === 1 ? '' : 's'}`;
+    const wrap = document.getElementById('obCardsList');
+    if (!obCards.length) {
+      wrap.innerHTML = `<div class="empty" style="padding:12px 6px;">No cards added yet. Add as many cards as you use—or finish now for Cash-only tracking.</div>`;
+      return;
+    }
+    wrap.innerHTML = obCards.map((c, i) => `
+      <div class="card-rule-item">
+        <div class="card-rule-head">
+          <div>
+            <strong>${escapeHtml(cardDisplayName(c))}</strong>
+            <span class="pill ${c.type === 'credit' ? 'pill-card' : ''}" style="margin-left:4px;">${c.type === 'credit' ? 'Credit' : 'Debit'}</span>
+            ${c.type === 'credit' && c.statementDay ? `<span class="pill pill-amber" style="margin-left:4px;">Stmt: ${ordinal(c.statementDay)}</span>` : ''}
+          </div>
+          <button type="button" class="btn btn-danger btn-xs" data-ob-del="${i}">Remove</button>
+        </div>
+        <div class="card-rule-tags">
+          ${(c.numbers || []).map(n => `<span class="pill pill-refund"># ${escapeHtml(n)}</span>`).join('')}
+          ${(c.keywords || []).map(k => `<span class="pill">🔑 ${escapeHtml(k)}</span>`).join('')}
+        </div>
+      </div>`).join('');
+  }
+
+  function openOnboarding() {
+    obCards = JSON.parse(JSON.stringify(state.cards || []));
+    document.getElementById('obDailyLimit').value = state.baseDailyLimit || 25;
+    document.querySelectorAll('[data-limit-preset]').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.limitPreset) === Number(state.baseDailyLimit || 25));
+    });
+    initOnboardingBrandSelects();
+    renderObCardsList();
+    document.getElementById('onboardStep1').classList.remove('hidden');
+    document.getElementById('onboardStep2').classList.add('hidden');
+    document.getElementById('dotStep1').classList.add('active');
+    document.getElementById('dotStep2').classList.remove('active');
+    document.getElementById('onboardingOverlay').classList.add('open');
+  }
+
+  document.getElementById('obLimitPresets').addEventListener('click', e => {
+    const val = e.target.dataset.limitPreset;
+    if (!val) return;
+    document.getElementById('obDailyLimit').value = val;
+    document.querySelectorAll('[data-limit-preset]').forEach(b => b.classList.toggle('active', b.dataset.limitPreset === val));
+  });
+  document.getElementById('obCardBrand').addEventListener('change', updateObOptionSelect);
+  document.getElementById('obCardOption').addEventListener('change', () => {
+    const brand = document.getElementById('obCardBrand').value;
+    const opt = document.getElementById('obCardOption').value;
+    document.getElementById('obCardKeywords').value = defaultKeywordsFor(brand, opt).join(', ');
+    setObCardType(/debit|checking|cash card|apple cash|balance/i.test(opt) ? 'debit' : 'credit');
+  });
+  document.querySelectorAll('[data-ob-type]').forEach(b => {
+    b.addEventListener('click', () => setObCardType(b.dataset.obType));
+  });
+  document.getElementById('btnObNext').addEventListener('click', () => {
+    const lim = parseFloat(document.getElementById('obDailyLimit').value);
+    if (!lim || lim <= 0) { showToast('Enter a valid daily spending limit'); return; }
+    document.getElementById('onboardStep1').classList.add('hidden');
+    document.getElementById('onboardStep2').classList.remove('hidden');
+    document.getElementById('dotStep2').classList.add('active');
+  });
+  document.getElementById('btnObBack').addEventListener('click', () => {
+    document.getElementById('onboardStep2').classList.add('hidden');
+    document.getElementById('onboardStep1').classList.remove('hidden');
+    document.getElementById('dotStep2').classList.remove('active');
+  });
+  document.getElementById('btnObAddCard').addEventListener('click', () => {
+    const brand = document.getElementById('obCardBrand').value;
+    const option = brand === 'Custom / Other'
+      ? (document.getElementById('obCardCustomName').value.trim() || 'Custom Card')
+      : document.getElementById('obCardOption').value;
+    const numbers = parseNumberList(document.getElementById('obCardNumbers').value);
+    const keywords = parseCommaList(document.getElementById('obCardKeywords').value);
+    if (!numbers.length && !keywords.length) {
+      showToast('Add at least one keyword or card number so alerts can match');
+      return;
+    }
+    const stmtVal = obCardType === 'credit' ? Number(document.getElementById('obStatementDay').value) || null : null;
+    obCards.push(normalizeCard({
+      id: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+      brand,
+      option,
+      type: obCardType,
+      statementDay: stmtVal,
+      numbers,
+      keywords
+    }));
+    document.getElementById('obCardNumbers').value = '';
+    document.getElementById('obCardCustomName').value = '';
+    renderObCardsList();
+    showToast(`Added ${brand === 'Custom / Other' ? option : brand + ' ' + option}`);
+  });
+  document.getElementById('obCardsList').addEventListener('click', e => {
+    if (e.target.dataset.obDel !== undefined) {
+      obCards.splice(Number(e.target.dataset.obDel), 1);
+      renderObCardsList();
+    }
+  });
+  document.getElementById('btnObFinish').addEventListener('click', () => {
+    state.baseDailyLimit = Math.max(1, parseFloat(document.getElementById('obDailyLimit').value) || 25);
+    state.cards = obCards.map(normalizeCard);
+    state.setupComplete = true;
+    saveState();
+    document.getElementById('onboardingOverlay').classList.remove('open');
+    renderAll();
+    showToast('Daily Cut v6 is ready!');
+  });
+
+  // ============================================
+  // MANUAL / SPLIT PAYMENT MODAL
+  // ============================================
   let currentSplits = [];
-  function openManualModal() {
+  function openManualModal(preferCash = false) {
+    document.getElementById('manualModalTitle').textContent = preferCash ? 'Log Cash Purchase' : 'Add Purchase (Single or Split)';
     document.getElementById('manAmount').value = '';
     document.getElementById('manMerchant').value = '';
     const catSel = document.getElementById('manCategory');
     catSel.innerHTML = CATEGORIES.map(c => `<option value="${c}">${c}</option>`).join('');
-    currentSplits = [{ card: allPaymentNames()[0], amount: '' }];
+    const defaultPay = preferCash ? 'Cash' : allPaymentNames()[0];
+    currentSplits = [{ card: defaultPay, amount: '' }];
     renderSplitRows();
     document.getElementById('modalManual').classList.add('open');
+    setTimeout(() => document.getElementById('manAmount').focus(), 80);
   }
 
   function renderSplitRows() {
@@ -1194,25 +1834,16 @@
     return false;
   }
 
-  // Settings Modal helpers
+  // ============================================
+  // SETTINGS MODAL
+  // ============================================
   let draftCards = [];
   function openSettingsModal() {
     document.getElementById('setBaseLimit').value = state.baseDailyLimit;
     document.getElementById('setRollover').value = state.rolloverBalance;
-    document.getElementById('setHabitEnabled').checked = state.habitEnabled;
-    document.getElementById('setHabitName').value = state.habitName;
-    document.getElementById('setHabitRate').value = state.habitDailyRate;
     document.getElementById('setDarkMode').checked = state.darkMode;
     document.getElementById('setShowSim').checked = state.showSimulator;
-
-    if (nativeBridge && nativeBridge.getCaptureSettings) {
-      try {
-        const cs = JSON.parse(nativeBridge.getCaptureSettings());
-        document.getElementById('chkCaptureAll').checked = cs.captureAllDollar !== false;
-      } catch (_) {}
-    }
-
-    draftCards = JSON.parse(JSON.stringify(state.cards));
+    draftCards = JSON.parse(JSON.stringify(state.cards)).map(normalizeCard);
     renderSettingsCards();
     updatePermissionUI();
     document.getElementById('modalSettings').classList.add('open');
@@ -1221,60 +1852,78 @@
   function renderSettingsCards() {
     const wrap = document.getElementById('settingsCardsList');
     const brands = Object.keys(BRAND_CATALOG);
+    if (!draftCards.length) {
+      wrap.innerHTML = `<div class="empty" style="padding:12px 6px;">No cards configured (Cash-only mode). Tap <strong>+ Add Card</strong> to enable auto-capture.</div>`;
+      return;
+    }
     wrap.innerHTML = draftCards.map((c, idx) => {
-      const opts = BRAND_CATALOG[c.brand] || BRAND_CATALOG['Custom / Other'];
+      const opts = BRAND_CATALOG[c.brand] || ['Custom Card'];
+      const isCustom = c.brand === 'Custom / Other';
+      let dayOpts = `<option value="">No statement day</option>`;
+      for (let d = 1; d <= 31; d++) {
+        dayOpts += `<option value="${d}" ${Number(c.statementDay) === d ? 'selected' : ''}>Stmt: ${ordinal(d)}</option>`;
+      }
       return `
         <div class="card" style="padding:10px;margin-bottom:8px;background:var(--surface-2);">
           <div class="row-2" style="margin-bottom:8px;">
             <select class="select" data-card-brand="${idx}">
-              ${brands.map(b => `<option value="${b}" ${b === c.brand ? 'selected' : ''}>${b}</option>`).join('')}
+              ${brands.map(b => `<option value="${escapeHtml(b)}" ${b === c.brand ? 'selected' : ''}>${escapeHtml(b)}</option>`).join('')}
             </select>
-            <select class="select" data-card-opt="${idx}">
-              ${opts.map(o => `<option value="${o}" ${o === c.option ? 'selected' : ''}>${o}</option>`).join('')}
-            </select>
+            ${isCustom
+              ? `<input class="input" data-card-opt="${idx}" value="${escapeHtml(c.option)}" placeholder="Card name">`
+              : `<select class="select" data-card-opt="${idx}">${opts.map(o => `<option value="${escapeHtml(o)}" ${o === c.option ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}</select>`}
           </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <input class="input" data-card-last4="${idx}" value="${escapeHtml(c.last4 || '')}" maxlength="4" placeholder="Last 4 digits (optional)">
-            ${draftCards.length > 1 ? `<button class="btn btn-danger btn-sm" data-card-del="${idx}">Remove</button>` : ''}
+          <div class="row-2" style="margin-bottom:8px;">
+            <select class="select" data-card-type="${idx}">
+              <option value="credit" ${c.type === 'credit' ? 'selected' : ''}>💳 Credit Card</option>
+              <option value="debit" ${c.type === 'debit' ? 'selected' : ''}>🏦 Debit Card</option>
+            </select>
+            ${c.type === 'credit'
+              ? `<select class="select" data-card-stmt="${idx}">${dayOpts}</select>`
+              : `<div style="display:flex;align-items:center;font-size:12px;color:var(--text-3);padding-left:4px;">Debit (no stmt date)</div>`}
+          </div>
+          <div class="row-2" style="margin-bottom:8px;">
+            <input class="input" data-card-nums="${idx}" value="${escapeHtml((c.numbers || []).join(', '))}" placeholder="Numbers (e.g. 4821)">
+            <input class="input" data-card-kws="${idx}" value="${escapeHtml((c.keywords || []).join(', '))}" placeholder="Keywords (e.g. Chase)">
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button class="btn btn-danger btn-xs" data-card-del="${idx}">Remove Card</button>
           </div>
         </div>`;
-    }).join('') + `<div style="font-size:12px;color:var(--text-3);padding:4px 2px;">+ <strong>Cash</strong> is always included automatically.</div>`;
+    }).join('') + `<div style="font-size:12px;color:var(--text-3);padding:4px 2px;">+ <strong>Cash</strong> is always included by standard.</div>`;
   }
 
   function openRawLogModal() {
     const container = document.getElementById('rawAlertsContainer');
-    if (!nativeBridge || !nativeBridge.getRawAlertsLog) {
-      container.innerHTML = `<div class="empty">Raw Android alert logs appear here when installed as an APK on your phone.</div>`;
+    let list = [];
+    if (nativeBridge && nativeBridge.getRawAlertsLog) {
+      try { list = JSON.parse(nativeBridge.getRawAlertsLog() || '[]'); } catch (_) {}
     } else {
-      try {
-        const list = JSON.parse(nativeBridge.getRawAlertsLog() || '[]');
-        if (!list.length) {
-          container.innerHTML = `<div class="empty">No alerts captured yet. Once a bank or Google Wallet notification arrives, it will appear here.</div>`;
-        } else {
-          container.innerHTML = list.map((a, i) => `
-            <div class="raw-item">
-              <div class="raw-head">
-                <span>${escapeHtml(a.appName || a.packageName)}</span>
-                <span style="color:var(--text-3);">${new Date(a.timestamp).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</span>
-              </div>
-              <div class="raw-body">${escapeHtml(a.rawText)}</div>
-              <div style="display:flex;gap:6px;">
-                <button class="btn btn-primary btn-sm" data-raw-log="${i}">Log Now</button>
-                <button class="btn btn-outline btn-sm" data-raw-ignore="${escapeHtml(a.packageName)}">Ignore App</button>
-              </div>
-            </div>`).join('');
-          window._lastRawList = list;
-        }
-      } catch (_) {
-        container.innerHTML = `<div class="empty">Unable to read raw log.</div>`;
-      }
+      list = simRawLog;
+    }
+    if (!list.length) {
+      container.innerHTML = `<div class="empty">No recent $ alerts recorded yet.</div>`;
+    } else {
+      container.innerHTML = list.map((a, i) => `
+        <div class="raw-item">
+          <div class="raw-head">
+            <span>${escapeHtml(a.appName || a.packageName || 'Alert')}</span>
+            <span class="pill ${a.ingested ? 'pill-refund' : 'pill-rose'}">${a.ingested ? ('✓ ' + escapeHtml(a.matchedCardName || 'Matched')) : 'Skipped — no match'}</span>
+          </div>
+          <div class="raw-body">${escapeHtml(a.rawText)}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="color:var(--text-3);font-size:11px;">${a.matchedBy ? 'Rule: ' + escapeHtml(a.matchedBy) : 'Did not match any card keyword/number'}</span>
+            ${!a.ingested ? `<button class="btn btn-outline btn-xs" data-raw-log="${i}">Log Manually</button>` : ''}
+          </div>
+        </div>`).join('');
+      window._lastRawList = list;
     }
     document.getElementById('modalRawLog').classList.add('open');
   }
 
   function exportMonthCsv() {
     const rows = state.transactions.filter(t => t.date.startsWith(selectedMonth));
-    const header = ['Date', 'Merchant', 'Amount', 'Category', 'PaymentMethods', 'Refunded', 'BoughtSmokes', 'Source'];
+    const header = ['Date', 'Merchant', 'Amount', 'Category', 'PaymentMethods', 'Refunded', 'Source'];
     const lines = [header.join(',')];
     rows.forEach(t => {
       const cards = (t.splits || []).map(s => `${s.card}:${s.amount}`).join(' | ');
@@ -1285,7 +1934,6 @@
         `"${t.category}"`,
         `"${cards}"`,
         t.refunded ? 'Yes' : 'No',
-        t.boughtSmokes ? 'Yes' : 'No',
         t.source
       ].join(','));
     });
@@ -1307,29 +1955,33 @@
   document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
   document.getElementById('btnTheme').addEventListener('click', () => { state.darkMode = !state.darkMode; saveState(); applyTheme(); });
   document.getElementById('btnSettings').addEventListener('click', openSettingsModal);
-  document.getElementById('btnOpenManual').addEventListener('click', openManualModal);
+  document.getElementById('btnOpenManual').addEventListener('click', () => openManualModal(false));
+  document.getElementById('btnQuickCash').addEventListener('click', () => openManualModal(true));
   document.getElementById('btnGrantPerm').addEventListener('click', () => nativeBridge && nativeBridge.openNotificationSettings());
   document.getElementById('btnOpenNotifSettings').addEventListener('click', () => nativeBridge && nativeBridge.openNotificationSettings());
   document.getElementById('btnOpenBattery').addEventListener('click', () => nativeBridge && nativeBridge.openBatterySettings());
   document.getElementById('btnOpenRawLog').addEventListener('click', openRawLogModal);
 
-  document.getElementById('btnSweep').addEventListener('click', () => {
-    if (state.rolloverBalance <= 0) return;
-    const amt = Number(state.rolloverBalance.toFixed(2));
-    state.sweptSavingsTotal = Number((state.sweptSavingsTotal + amt).toFixed(2));
-    state.sweeps.unshift({ date: currentDateStr(), amount: amt });
-    state.rolloverBalance = 0;
-    saveState();
-    renderAll();
-    showToast(`Swept ${fmtMoney(amt)} into your Savings Jar!`);
+  document.getElementById('btnSweep').addEventListener('click', () => performSweep('Manual sweep'));
+  document.getElementById('btnUndoLastSweep').addEventListener('click', () => {
+    if (state.sweeps.length) undoSweepById(state.sweeps[0].id);
+  });
+  document.getElementById('btnToggleSweepHistory').addEventListener('click', () => {
+    sweepHistoryOpen = !sweepHistoryOpen;
+    renderToday();
+  });
+  document.getElementById('btnReturnCustom').addEventListener('click', () => {
+    const inp = document.getElementById('customReturnAmt');
+    returnCustomFromJar(parseFloat(inp.value));
+    inp.value = '';
   });
 
+  // Manual Split modal listeners
   document.getElementById('btnAddSplit').addEventListener('click', () => {
     const names = allPaymentNames();
     currentSplits.push({ card: names[Math.min(currentSplits.length, names.length - 1)], amount: '' });
     renderSplitRows();
   });
-
   document.getElementById('manAmount').addEventListener('input', validateSplits);
   document.getElementById('splitRows').addEventListener('input', e => {
     if (e.target.dataset.splitAmt !== undefined) {
@@ -1349,7 +2001,6 @@
       renderSplitRows();
     }
   });
-
   document.getElementById('btnSaveManual').addEventListener('click', () => {
     const total = parseFloat(document.getElementById('manAmount').value);
     if (!total || total <= 0) { showToast('Enter a valid amount'); return; }
@@ -1359,7 +2010,7 @@
       : currentSplits.map(s => ({ card: s.card, amount: Number((parseFloat(s.amount) || 0).toFixed(2)) }));
     addTransaction({
       amount: total,
-      merchant: document.getElementById('manMerchant').value.trim() || 'Manual Purchase',
+      merchant: document.getElementById('manMerchant').value.trim() || (splits[0].card === 'Cash' ? 'Cash Purchase' : 'Manual Purchase'),
       category: document.getElementById('manCategory').value,
       splits,
       source: 'manual'
@@ -1370,7 +2021,15 @@
 
   // Settings card edits
   document.getElementById('btnAddCard').addEventListener('click', () => {
-    draftCards.push({ id: 'c-' + Date.now(), brand: 'Chase', option: 'Freedom Unlimited', last4: '' });
+    draftCards.push(normalizeCard({
+      id: 'c-' + Date.now(),
+      brand: 'Chase',
+      option: 'Freedom Unlimited',
+      type: 'credit',
+      statementDay: 15,
+      numbers: [],
+      keywords: ['Chase', 'Freedom Unlimited']
+    }));
     renderSettingsCards();
   });
   document.getElementById('settingsCardsList').addEventListener('change', e => {
@@ -1378,14 +2037,29 @@
       const i = Number(e.target.dataset.cardBrand);
       draftCards[i].brand = e.target.value;
       draftCards[i].option = BRAND_CATALOG[e.target.value][0];
+      draftCards[i].keywords = defaultKeywordsFor(draftCards[i].brand, draftCards[i].option);
       renderSettingsCards();
     } else if (e.target.dataset.cardOpt !== undefined) {
-      draftCards[Number(e.target.dataset.cardOpt)].option = e.target.value;
+      const i = Number(e.target.dataset.cardOpt);
+      draftCards[i].option = e.target.value;
+    } else if (e.target.dataset.cardType !== undefined) {
+      const i = Number(e.target.dataset.cardType);
+      draftCards[i].type = e.target.value;
+      if (draftCards[i].type === 'credit' && !draftCards[i].statementDay) draftCards[i].statementDay = 15;
+      if (draftCards[i].type === 'debit') draftCards[i].statementDay = null;
+      renderSettingsCards();
+    } else if (e.target.dataset.cardStmt !== undefined) {
+      const i = Number(e.target.dataset.cardStmt);
+      draftCards[i].statementDay = e.target.value ? Number(e.target.value) : null;
     }
   });
   document.getElementById('settingsCardsList').addEventListener('input', e => {
-    if (e.target.dataset.cardLast4 !== undefined) {
-      draftCards[Number(e.target.dataset.cardLast4)].last4 = e.target.value.replace(/\D/g, '').slice(0, 4);
+    if (e.target.dataset.cardNums !== undefined) {
+      draftCards[Number(e.target.dataset.cardNums)].numbers = parseNumberList(e.target.value);
+    } else if (e.target.dataset.cardKws !== undefined) {
+      draftCards[Number(e.target.dataset.cardKws)].keywords = parseCommaList(e.target.value);
+    } else if (e.target.dataset.cardOpt !== undefined && e.target.tagName === 'INPUT') {
+      draftCards[Number(e.target.dataset.cardOpt)].option = e.target.value;
     }
   });
   document.getElementById('settingsCardsList').addEventListener('click', e => {
@@ -1394,29 +2068,20 @@
       renderSettingsCards();
     }
   });
-
+  document.getElementById('btnRerunSetup').addEventListener('click', () => {
+    document.getElementById('modalSettings').classList.remove('open');
+    openOnboarding();
+  });
   document.getElementById('btnSaveSettings').addEventListener('click', () => {
     state.baseDailyLimit = Math.max(1, parseFloat(document.getElementById('setBaseLimit').value) || 25);
     state.rolloverBalance = Math.max(0, parseFloat(document.getElementById('setRollover').value) || 0);
-    state.habitEnabled = document.getElementById('setHabitEnabled').checked;
-    state.habitName = document.getElementById('setHabitName').value.trim() || 'Smoke-Free';
-    state.habitDailyRate = Math.max(0, parseFloat(document.getElementById('setHabitRate').value) || 0);
     state.darkMode = document.getElementById('setDarkMode').checked;
     state.showSimulator = document.getElementById('setShowSim').checked;
-    state.cards = draftCards;
-
-    if (nativeBridge && nativeBridge.saveCaptureSettings) {
-      try {
-        const current = JSON.parse(nativeBridge.getCaptureSettings() || '{}');
-        current.captureAllDollar = document.getElementById('chkCaptureAll').checked;
-        nativeBridge.saveCaptureSettings(JSON.stringify(current));
-      } catch (_) {}
-    }
-
+    state.cards = draftCards.map(normalizeCard);
     saveState();
     document.getElementById('modalSettings').classList.remove('open');
     renderAll();
-    showToast('Settings saved');
+    showToast('Settings & card rules saved');
   });
 
   // Raw alerts actions
@@ -1424,39 +2089,52 @@
     if (e.target.dataset.rawLog !== undefined) {
       const a = (window._lastRawList || [])[Number(e.target.dataset.rawLog)];
       if (a) {
-        const parsed = parseAlertText(a.rawText, a.appName);
-        if (parsed) {
-          addTransaction({
-            amount: parsed.amount, merchant: parsed.merchant, category: parsed.category,
-            splits: [{ card: parsed.card, amount: parsed.amount }],
-            isSmokeTrigger: parsed.isSmokeTrigger, source: 'native-manual-log', rawText: parsed.rawText
-          });
-          showToast(`Logged ${fmtMoney(parsed.amount)} at ${parsed.merchant}`);
-        } else {
-          showToast('Could not find a $ amount in that alert');
-        }
-      }
-    } else if (e.target.dataset.rawIgnore) {
-      const pkg = e.target.dataset.rawIgnore;
-      if (nativeBridge && nativeBridge.getCaptureSettings) {
-        const cs = JSON.parse(nativeBridge.getCaptureSettings() || '{}');
-        const set = new Set(cs.ignoredPackages || []);
-        set.add(pkg);
-        cs.ignoredPackages = Array.from(set);
-        nativeBridge.saveCaptureSettings(JSON.stringify(cs));
-        showToast(`Muted alerts from ${pkg}`);
+        const amtMatch = String(a.rawText || '').match(/\$\s*(\d{1,3}(?:,\d{3})*(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)/);
+        document.getElementById('modalRawLog').classList.remove('open');
+        openManualModal(false);
+        if (amtMatch) document.getElementById('manAmount').value = parseFloat(amtMatch[1].replace(/,/g, '')).toFixed(2);
+        document.getElementById('manMerchant').value = String(a.rawText || '').slice(0, 32);
+        validateSplits();
       }
     }
   });
   document.getElementById('btnClearRawLog').addEventListener('click', () => {
     if (nativeBridge && nativeBridge.clearRawAlertsLog) nativeBridge.clearRawAlertsLog();
+    simRawLog = [];
     openRawLogModal();
   });
 
-  // Transaction row actions (delegated across Today & History)
+  // Delegated actions across app
   document.body.addEventListener('click', e => {
     const closeId = e.target.dataset.close;
     if (closeId) { document.getElementById(closeId).classList.remove('open'); return; }
+
+    if (e.target.dataset.unsweepId) {
+      undoSweepById(e.target.dataset.unsweepId);
+      return;
+    }
+
+    if (e.target.dataset.stmtSweep) {
+      const key = e.target.dataset.stmtSweep;
+      const cardName = e.target.dataset.stmtCard || 'Card';
+      state.statementPrompted[key] = 'swept';
+      performSweep(`Statement close · ${cardName}`);
+      return;
+    }
+    if (e.target.dataset.stmtSkip) {
+      const key = e.target.dataset.stmtSkip;
+      state.statementPrompted[key] = 'skipped';
+      saveState();
+      renderToday();
+      showToast('Kept rollover balance');
+      return;
+    }
+
+    if (e.target.dataset.cardMode) {
+      monthCardMode = e.target.dataset.cardMode;
+      renderMonthly();
+      return;
+    }
 
     const act = e.target.dataset.action;
     const id = e.target.dataset.id;
@@ -1469,10 +2147,6 @@
       } else if (act === 'toggle-refund') {
         tx.refunded = !tx.refunded;
         saveState(); renderAll(); showToast(tx.refunded ? 'Marked refunded (allowance restored)' : 'Restored purchase');
-      } else if (act === 'toggle-smoke') {
-        tx.boughtSmokes = !tx.boughtSmokes;
-        if (tx.boughtSmokes) state.habitStreakDays = 0;
-        saveState(); renderAll();
       } else if (act === 'cycle-cat') {
         const idx = (CATEGORIES.indexOf(tx.category) + 1) % CATEGORIES.length;
         tx.category = CATEGORIES[idx];
@@ -1520,42 +2194,70 @@
   document.getElementById('historySearch').addEventListener('input', renderHistory);
 
   // Simulator controls
+  function runSimulatedAlert(text, appName = 'Simulated Notification') {
+    const parsed = parseAlertText(text, appName);
+    const logItem = {
+      timestamp: Date.now(),
+      appName,
+      rawText: text,
+      ingested: !parsed.ignored,
+      matchedCardName: parsed.ignored ? '' : parsed.card,
+      matchedBy: parsed.ignored ? '' : parsed.matchedBy
+    };
+    simRawLog.unshift(logItem);
+    if (simRawLog.length > 40) simRawLog.pop();
+
+    const resEl = document.getElementById('simLastResult');
+    if (parsed.ignored) {
+      resEl.innerHTML = `<span style="color:var(--rose);font-weight:700;">✕ Ignored:</span> ${escapeHtml(parsed.reason)} — <em>"${escapeHtml(text)}"</em>`;
+      showToast(`Skipped: ${parsed.reason}`);
+      return;
+    }
+    addTransaction({
+      amount: parsed.amount,
+      merchant: parsed.merchant,
+      category: parsed.category,
+      splits: [{ card: parsed.card, amount: parsed.amount }],
+      source: 'simulator',
+      rawText: parsed.rawText,
+      matchedBy: parsed.matchedBy
+    });
+    resEl.innerHTML = `<span style="color:var(--emerald);font-weight:700;">✓ Auto-logged ${fmtMoney(parsed.amount)}</span> to <strong>${escapeHtml(parsed.card)}</strong> via <code>${escapeHtml(parsed.matchedBy)}</code>`;
+    showToast(`Matched ${parsed.card} (${parsed.matchedBy})`);
+  }
+
   document.getElementById('btnSimParse').addEventListener('click', () => {
     const val = document.getElementById('simAlertInput').value.trim();
-    const parsed = parseAlertText(val, '');
-    if (!parsed) { showToast('Include a $ amount (e.g. $8.75 at Weigel\'s)'); return; }
-    addTransaction({
-      amount: parsed.amount, merchant: parsed.merchant, category: parsed.category,
-      splits: [{ card: parsed.card, amount: parsed.amount }],
-      isSmokeTrigger: parsed.isSmokeTrigger, source: 'simulator', rawText: parsed.rawText
-    });
+    if (!val) { showToast('Enter a sample notification'); return; }
+    runSimulatedAlert(val, 'Notification');
     document.getElementById('simAlertInput').value = '';
-    showToast(`Logged ${fmtMoney(parsed.amount)} on ${parsed.card}`);
   });
-  document.getElementById('btnSimRandom').addEventListener('click', () => {
-    const samples = [
-      "Capital One Alert: $8.73 at Weigel's on Savor",
-      "Chase Alert: You spent $14.20 at Trader Joe's on Freedom Unlimited",
-      "Google Wallet: $6.45 at Starbucks",
-      "Chase Alert: $22.10 at Shell Station"
-    ];
-    const pick = samples[Math.floor(Math.random() * samples.length)];
-    const parsed = parseAlertText(pick, '');
-    if (parsed) {
-      addTransaction({
-        amount: parsed.amount, merchant: parsed.merchant, category: parsed.category,
-        splits: [{ card: parsed.card, amount: parsed.amount }],
-        isSmokeTrigger: parsed.isSmokeTrigger, source: 'simulator', rawText: parsed.rawText
-      });
-      showToast(`Simulated: ${fmtMoney(parsed.amount)} at ${parsed.merchant}`);
+  document.getElementById('btnSimMatch').addEventListener('click', () => {
+    if (!state.cards.length) {
+      showToast('Add a card in Settings first to test card matching');
+      return;
     }
+    const c = state.cards[Math.floor(Math.random() * state.cards.length)];
+    const tag = (c.numbers && c.numbers.length) ? `card ending ${c.numbers[0]}` : ((c.keywords && c.keywords.length) ? c.keywords[0] : c.brand);
+    const merchants = ["Trader Joe's", 'Starbucks', 'Target', 'Kroger', 'Chipotle'];
+    const m = merchants[Math.floor(Math.random() * merchants.length)];
+    const amt = (4 + Math.random() * 14).toFixed(2);
+    runSimulatedAlert(`${c.brand} Alert: You spent $${amt} at ${m} on ${tag}`, c.brand);
+  });
+  document.getElementById('btnSimSpam').addEventListener('click', () => {
+    const spams = [
+      'DoorDash Promo: Get $15 off your next dinner order!',
+      'Amazon: Save $20.00 on Prime Deals today',
+      'Uber Eats: $10 off orders over $25 tonight'
+    ];
+    runSimulatedAlert(spams[Math.floor(Math.random() * spams.length)], 'Promo App');
   });
   document.getElementById('btnSimNextDay').addEventListener('click', () => {
     state.dayOffset = (state.dayOffset || 0) + 1;
     checkMidnightRollover();
     selectedMonth = currentDateStr().slice(0, 7);
     renderAll();
-    showToast(`Rolled over to ${currentDateStr()}`);
+    showToast(`Advanced to ${currentDateStr()}`);
   });
   document.getElementById('btnBackRealToday').addEventListener('click', () => {
     state.dayOffset = 0;
@@ -1566,11 +2268,75 @@
     showToast('Returned to real today');
   });
 
+  // Expose tiny preview hook (safe no-op in APK)
+  window.__dailyCutDebug = {
+    openOnboarding,
+    runSimulatedAlert,
+    advanceToNextStatementDay() {
+      const cred = state.cards.find(c => c.type === 'credit' && c.statementDay);
+      if (!cred) { showToast('Add a credit card with a statement day first'); return; }
+      const cyc = getStatementCycle(cred.statementDay, currentDateStr());
+      const steps = Math.max(1, cyc.daysLeft);
+      for (let i = 0; i < steps; i++) {
+        state.dayOffset = (state.dayOffset || 0) + 1;
+        checkMidnightRollover();
+      }
+      selectedMonth = currentDateStr().slice(0, 7);
+      renderAll();
+      showToast(`Jumped to ${cardDisplayName(cred)} statement day (${currentDateStr()})`);
+    },
+    loadDemoScenario() {
+      const today = localDateStr(0);
+      const todayDay = Number(today.slice(8, 10));
+      const tomorrowDay = new Date(Date.now() + 86400000).getDate();
+      state = defaultState();
+      state.setupComplete = true;
+      state.baseDailyLimit = 25;
+      state.rolloverBalance = 18.40;
+      state.showSimulator = true;
+      state.cards = [
+        normalizeCard({ id: 'c1', brand: 'Chase', option: 'Freedom Unlimited', type: 'credit', statementDay: tomorrowDay, numbers: ['4821'], keywords: ['Chase', 'Freedom'] }),
+        normalizeCard({ id: 'c2', brand: 'Capital One', option: 'Savor', type: 'credit', statementDay: 15, numbers: ['9034'], keywords: ['Capital One', 'Savor'] }),
+        normalizeCard({ id: 'c3', brand: 'Bank of America', option: 'Debit', type: 'debit', statementDay: null, numbers: ['1122'], keywords: ['BofA', 'Checking'] })
+      ];
+      state.sweeps = [
+        { id: 'sw-demo-1', date: localDateStr(-4), amount: 22.50, note: 'Manual sweep' },
+        { id: 'sw-demo-2', date: localDateStr(-9), amount: 31.00, note: 'Statement close · Capital One Savor •9034' }
+      ];
+      state.sweptSavingsTotal = 53.50;
+      state.transactions = [
+        { id: 'tx-d1', date: today, timestamp: new Date().toISOString(), merchant: "Trader Joe's", amount: 11.25, category: 'Groceries', splits: [{ card: 'Chase Freedom Unlimited •4821', amount: 11.25 }], refunded: false, source: 'native-alert', rawText: "Chase: $11.25 at Trader Joe's on card ending 4821", matchedBy: 'number:4821' },
+        { id: 'tx-d2', date: today, timestamp: new Date().toISOString(), merchant: 'Local Coffee Stand', amount: 4.50, category: 'Coffee / Drinks', splits: [{ card: 'Cash', amount: 4.50 }], refunded: false, source: 'manual', rawText: '', matchedBy: '' },
+        { id: 'tx-d3', date: localDateStr(-2), timestamp: new Date().toISOString(), merchant: 'Chipotle', amount: 13.80, category: 'Food & Dining', splits: [{ card: 'Capital One Savor •9034', amount: 13.80 }], refunded: false, source: 'native-alert', rawText: 'Capital One Alert: $13.80 at Chipotle on Savor', matchedBy: 'keyword:Savor' },
+        { id: 'tx-d4', date: localDateStr(-5), timestamp: new Date().toISOString(), merchant: 'Kroger', amount: 24.10, category: 'Groceries', splits: [{ card: 'Chase Freedom Unlimited •4821', amount: 24.10 }], refunded: false, source: 'native-alert', rawText: 'Chase: $24.10 at Kroger ending 4821', matchedBy: 'number:4821' }
+      ];
+      selectedMonth = currentDateStr().slice(0, 7);
+      saveState();
+      document.getElementById('onboardingOverlay').classList.remove('open');
+      renderAll();
+      showToast('Loaded sample data — try +1 Day to hit Chase statement date!');
+    },
+    resetFreshSetup() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      state.showSimulator = true;
+      simRawLog = [];
+      saveState();
+      renderAll();
+      openOnboarding();
+    }
+  };
+
   // Boot
+  saveState();
   checkMidnightRollover();
   ingestNativePendingAlerts();
   renderAll();
-  setInterval(() => {
+  if (!state.setupComplete) {
+    openOnboarding();
+  }
+  if (window._dcMinuteTimer) clearInterval(window._dcMinuteTimer);
+  window._dcMinuteTimer = setInterval(() => {
     checkMidnightRollover();
     ingestNativePendingAlerts();
     renderToday();

@@ -4,30 +4,19 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
+data class CardMatch(
+    val cardId: String,
+    val cardName: String,
+    val matchedBy: String
+)
+
 object AlertStorage {
     private const val PREFS_NAME = "daily_cut_native_v5"
     private const val KEY_PENDING = "pending_alerts"
     private const val KEY_RAW_LOG = "raw_alerts_log"
-    private const val KEY_CAPTURE_ALL = "capture_all_dollar"
-    private const val KEY_WATCHED = "watched_packages"
-    private const val KEY_IGNORED = "ignored_packages"
+    private const val KEY_CARD_RULES = "card_rules"
     private const val KEY_LAST_SIG = "last_sig"
     private const val KEY_LAST_TIME = "last_time"
-
-    private val DEFAULT_WATCHED = listOf(
-        "com.chase.sig.android",
-        "com.konylabs.capitalone",
-        "com.americanexpress.android.acctsvcs.us",
-        "com.citi.citimobile",
-        "com.infonow.bofa",
-        "com.wf.wellsfargomobile",
-        "com.discoverfinancial.mobile",
-        "com.google.android.apps.walletnfcrel",
-        "com.paypal.android.p2pmobile",
-        "com.venmo",
-        "com.usbank.mobilebanking",
-        "com.squareup.cash"
-    )
 
     private fun prefs(ctx: Context) =
         ctx.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -45,21 +34,13 @@ object AlertStorage {
     }
 
     @Synchronized
-    fun getCaptureAllDollar(ctx: Context): Boolean {
-        return prefs(ctx).getBoolean(KEY_CAPTURE_ALL, true)
-    }
-
-    @Synchronized
-    fun getWatchedPackages(ctx: Context): MutableSet<String> {
-        val raw = prefs(ctx).getString(KEY_WATCHED, null)
-        if (raw == null) return DEFAULT_WATCHED.toMutableSet()
-        return parseStringSet(raw)
-    }
-
-    @Synchronized
-    fun getIgnoredPackages(ctx: Context): MutableSet<String> {
-        val raw = prefs(ctx).getString(KEY_IGNORED, "[]") ?: "[]"
-        return parseStringSet(raw)
+    fun getCardRules(ctx: Context): JSONArray {
+        val raw = prefs(ctx).getString(KEY_CARD_RULES, "[]") ?: "[]"
+        return try {
+            JSONArray(raw)
+        } catch (_: Exception) {
+            JSONArray()
+        }
     }
 
     @Synchronized
@@ -67,14 +48,8 @@ object AlertStorage {
         try {
             val obj = JSONObject(jsonStr)
             val editor = prefs(ctx).edit()
-            if (obj.has("captureAllDollar")) {
-                editor.putBoolean(KEY_CAPTURE_ALL, obj.getBoolean("captureAllDollar"))
-            }
-            if (obj.has("watchedPackages")) {
-                editor.putString(KEY_WATCHED, obj.getJSONArray("watchedPackages").toString())
-            }
-            if (obj.has("ignoredPackages")) {
-                editor.putString(KEY_IGNORED, obj.getJSONArray("ignoredPackages").toString())
+            if (obj.has("cardRules")) {
+                editor.putString(KEY_CARD_RULES, obj.getJSONArray("cardRules").toString())
             }
             editor.apply()
         } catch (_: Exception) {
@@ -84,10 +59,53 @@ object AlertStorage {
     @Synchronized
     fun getCaptureSettingsJson(ctx: Context): String {
         val obj = JSONObject()
-        obj.put("captureAllDollar", getCaptureAllDollar(ctx))
-        obj.put("watchedPackages", JSONArray(getWatchedPackages(ctx).toList()))
-        obj.put("ignoredPackages", JSONArray(getIgnoredPackages(ctx).toList()))
+        obj.put("cardRules", getCardRules(ctx))
         return obj.toString()
+    }
+
+    /**
+     * Matches a notification string against the user's configured card rules.
+     * Pass 1: exact card number match (bounded so 4821 won't match $14821).
+     * Pass 2: case-insensitive keyword match.
+     */
+    @Synchronized
+    fun matchCardRule(ctx: Context, haystack: String): CardMatch? {
+        val rules = getCardRules(ctx)
+        if (rules.length() == 0) return null
+        val lower = haystack.lowercase()
+
+        // Pass 1: number matches take priority so multiple cards from the same bank route accurately
+        for (i in 0 until rules.length()) {
+            val card = rules.optJSONObject(i) ?: continue
+            val cardId = card.optString("id", "")
+            val cardName = card.optString("name", "")
+            val numbers = card.optJSONArray("numbers") ?: continue
+            for (j in 0 until numbers.length()) {
+                val num = numbers.optString(j, "").trim()
+                if (num.length < 2) continue
+                val numRegex = Regex("(?<!\\d)${Regex.escape(num)}(?!\\d)")
+                if (numRegex.containsMatchIn(haystack)) {
+                    return CardMatch(cardId, cardName, "number:$num")
+                }
+            }
+        }
+
+        // Pass 2: keyword matches (case-insensitive)
+        for (i in 0 until rules.length()) {
+            val card = rules.optJSONObject(i) ?: continue
+            val cardId = card.optString("id", "")
+            val cardName = card.optString("name", "")
+            val keywords = card.optJSONArray("keywords") ?: continue
+            for (j in 0 until keywords.length()) {
+                val kw = keywords.optString(j, "").trim()
+                if (kw.length < 2) continue
+                if (lower.contains(kw.lowercase())) {
+                    return CardMatch(cardId, cardName, "keyword:$kw")
+                }
+            }
+        }
+
+        return null
     }
 
     @Synchronized
@@ -136,18 +154,5 @@ object AlertStorage {
     @Synchronized
     fun clearRawAlertsLog(ctx: Context) {
         prefs(ctx).edit().putString(KEY_RAW_LOG, "[]").apply()
-    }
-
-    private fun parseStringSet(jsonArrayStr: String): MutableSet<String> {
-        val set = mutableSetOf<String>()
-        try {
-            val arr = JSONArray(jsonArrayStr)
-            for (i in 0 until arr.length()) {
-                val item = arr.optString(i, "").trim()
-                if (item.isNotEmpty()) set.add(item)
-            }
-        } catch (_: Exception) {
-        }
-        return set
     }
 }
