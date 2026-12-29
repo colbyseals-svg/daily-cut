@@ -31,14 +31,7 @@ class AlertListenerService : NotificationListenerService() {
         val combined = listOf(title, body).filter { it.isNotEmpty() }.joinToString(" - ")
 
         if (combined.isBlank()) return
-
-        val hasDollar = DOLLAR_REGEX.containsMatchIn(combined)
-        val ignored = AlertStorage.getIgnoredPackages(this)
-        val watched = AlertStorage.getWatchedPackages(this)
-        val captureAll = AlertStorage.getCaptureAllDollar(this)
-
-        val isWatched = watched.contains(pkg)
-        if (!hasDollar && !isWatched) return
+        if (!DOLLAR_REGEX.containsMatchIn(combined)) return
 
         val nowMs = System.currentTimeMillis()
         val sig = "$pkg|$combined"
@@ -51,7 +44,8 @@ class AlertListenerService : NotificationListenerService() {
             pkg.substringAfterLast('.')
         }
 
-        val shouldIngest = hasDollar && !ignored.contains(pkg) && (captureAll || isWatched)
+        val match = AlertStorage.matchCardRule(this, "$combined $appLabel")
+        val shouldIngest = match != null
 
         val alertObj = JSONObject().apply {
             put("id", "nat-" + UUID.randomUUID().toString().take(8))
@@ -62,6 +56,11 @@ class AlertListenerService : NotificationListenerService() {
             put("text", body)
             put("rawText", combined)
             put("ingested", shouldIngest)
+            if (match != null) {
+                put("matchedCardId", match.cardId)
+                put("matchedCardName", match.cardName)
+                put("matchedBy", match.matchedBy)
+            }
         }
 
         AlertStorage.appendRawAndPending(this, alertObj, shouldIngest)
